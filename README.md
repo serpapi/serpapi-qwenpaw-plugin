@@ -1,6 +1,6 @@
 # SerpApi for QwenPaw
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master/LICENSE)
 
 Give [QwenPaw](https://github.com/agentscope-ai/QwenPaw) agents live search results from [SerpApi](https://serpapi.com/). With this plugin, QwenPaw searches Google, Bing, Baidu, Amazon, YouTube, Google Maps, and [200+ other engines](https://serpapi.com/search-engine-apis). It also reads, maps, and crawls web pages.
 
@@ -29,7 +29,9 @@ Ask in plain language and QwenPaw picks the right engine.
 - "Show me recent news about reusable rockets."
 - "Search Baidu for 北京咖啡馆推荐."
 - "Find USB-C cables on Amazon under $15."
+- "Find upcoming events in Chennai."
 - "Find four-star hotels in Kyoto for five nights next month."
+- "Find the next triathlon in Singapore."
 - "Compare nonstop flights from JFK to LAX next month."
 - "Read https://www.python.org/about/ and summarize it."
 - "Map docs.python.org and list the pages about asyncio."
@@ -121,10 +123,10 @@ If QwenPaw is running, this installs the plugin into the running app. To update,
 
 ### From GitHub
 
-To try changes before they reach a release, install the code on this repository's `main` branch:
+To try changes before they reach a release, install the code on this repository's `master` branch:
 
 ```bash
-qwenpaw plugin install https://github.com/serpapi/serpapi-qwenpaw-plugin/archive/refs/heads/main.zip --force
+qwenpaw plugin install https://github.com/serpapi/serpapi-qwenpaw-plugin/archive/refs/heads/master.zip --force
 ```
 
 ## Learn more
@@ -135,8 +137,8 @@ qwenpaw plugin install https://github.com/serpapi/serpapi-qwenpaw-plugin/archive
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/main/CONTRIBUTING.md) for development setup, tests, and the release process.
+See [CONTRIBUTING.md](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master/CONTRIBUTING.md) for development setup, tests, and the release process.
 
 ## License
 
-[MIT](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/main/LICENSE)
+[MIT](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master/LICENSE)
