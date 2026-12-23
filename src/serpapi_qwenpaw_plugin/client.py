@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import logging
-from collections.abc import Mapping
+import re
+from collections.abc import Iterator, Mapping
+from contextlib import contextmanager
 from typing import Any
 
 import httpx
@@ -14,8 +16,10 @@ logger = logging.getLogger(__name__)
 
 API_KEY_ENV = "SERPAPI_API_KEY"
 ENDPOINT = "https://serpapi.com/search"
-TIMEOUT_SECONDS = 15.0
-EXTRACT_TIMEOUT_SECONDS = 60.0
+# SerpApi can take up to 90 seconds to answer, and slow engines such as the
+# AI modes need most of it. serpapi-hermes-plugin uses 15 and 60 seconds.
+TIMEOUT_SECONDS = 90.0
+EXTRACT_TIMEOUT_SECONDS = 90.0
 MISSING_API_KEY = (
     f"{API_KEY_ENV} is not set. Add it under Environments in the QwenPaw Console. "
     "Get a key at https://serpapi.com/manage-api-key"
@@ -24,6 +28,39 @@ MISSING_API_KEY = (
 
 class SerpApiError(RuntimeError):
     """A safe, user-facing SerpApi request error."""
+
+
+_API_KEY_IN_URL = re.compile(r"(\bapi_key=)[^&\s\"']+")
+
+
+class _RedactApiKey(logging.Filter):
+    """Remove the credential from httpx's request log line."""
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        try:
+            message = record.getMessage()
+        except Exception:  # noqa: BLE001 - never let a log record break a request
+            return True
+        if "api_key=" in message:
+            record.msg = _API_KEY_IN_URL.sub(r"\1[redacted]", message)
+            record.args = None
+        return True
+
+
+@contextmanager
+def _redacted_request_log() -> Iterator[None]:
+    """Keep the credential out of logs while a request runs.
+
+    SerpApi takes the key in the query string, and httpx logs every request URL
+    at INFO. The filter is removed again as soon as the request ends.
+    """
+    httpx_logger = logging.getLogger("httpx")
+    redact = _RedactApiKey()
+    httpx_logger.addFilter(redact)
+    try:
+        yield
+    finally:
+        httpx_logger.removeFilter(redact)
 
 
 def _safe_api_error(value: Any, api_key: str) -> str:
@@ -72,14 +109,15 @@ def call_serpapi(
     request_params.update({"engine": engine, "api_key": api_key, "output": output})
 
     try:
-        response = httpx.get(
-            ENDPOINT,
-            params=request_params,
-            headers={
-                "Accept": "text/markdown" if output == "md" else "application/json",
-            },
-            timeout=EXTRACT_TIMEOUT_SECONDS if engine == "extract" else TIMEOUT_SECONDS,
-        )
+        with _redacted_request_log():
+            response = httpx.get(
+                ENDPOINT,
+                params=request_params,
+                headers={
+                    "Accept": "text/markdown" if output == "md" else "application/json",
+                },
+                timeout=EXTRACT_TIMEOUT_SECONDS if engine == "extract" else TIMEOUT_SECONDS,
+            )
         response.raise_for_status()
     except httpx.HTTPStatusError as exc:
         status = exc.response.status_code
