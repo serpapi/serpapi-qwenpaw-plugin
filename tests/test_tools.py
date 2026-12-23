@@ -130,6 +130,43 @@ def test_alternative_parameters_satisfy_a_requirement(serpapi_requests) -> None:
     assert serpapi_requests[-1]["params"]["node"] == "172282"
 
 
+@pytest.mark.parametrize(
+    "params",
+    [
+        {"engine": "youtube", "sp": "EgIQAQ%3D%3D"},
+        {"engine": "google_trends", "data_type": "RELATED_QUERIES", "cat": "71"},
+        {"engine": "google_trends", "cat": 71},
+        {
+            "engine": "google_maps",
+            "data": "!4m5!3m4!1s0x89c259af336b3341:0xa4969e07ce3108de!8m2!3d40.7!4d-73.9",
+        },
+        {
+            "engine": "google_scholar_author",
+            "view_op": "view_citation",
+            "citation_id": "LSsXyncAAAAJ:9yKSN-GCB0IC",
+        },
+        {"engine": "google_images", "tbs": "rimg:CabcDEF"},
+        {"engine": "google", "udm": "2", "tbs": "rimg:CabcDEF"},
+        {"engine": "google_shopping_light", "shoprs": "CAEYAyoG"},
+    ],
+)
+def test_follow_up_searches_without_a_query_are_sent(serpapi_requests, params) -> None:
+    # Each uses a token or filter from an earlier result in place of a query,
+    # as serpapi-mcp 2.4.0 allows.
+    result = tools.search(params, api_key=KEY)
+
+    assert not result.is_error, result.content
+    assert len(serpapi_requests) == 1
+
+
+def test_a_search_with_no_query_or_token_is_still_blocked(serpapi_requests) -> None:
+    result = tools.search({"engine": "youtube"}, api_key=KEY)
+
+    assert result.is_error
+    assert "search_query" in result.content
+    assert not serpapi_requests
+
+
 def test_unknown_engines_are_left_to_serpapi(serpapi_requests) -> None:
     serpapi_requests.responder = lambda url, kwargs: httpx.Response(
         400, json={"error": "Unsupported `altavista` search engine."}
@@ -173,7 +210,7 @@ def test_extract_compact_defaults_to_markdown(serpapi_requests) -> None:
     params = serpapi_requests[-1]["params"]
     assert params["engine"] == "extract"
     assert params["output"] == "md"
-    assert serpapi_requests[-1]["timeout"] == 60.0
+    assert serpapi_requests[-1]["timeout"] == 90.0
 
 
 def test_extract_compact_json_keeps_markdown_and_error(serpapi_requests) -> None:
