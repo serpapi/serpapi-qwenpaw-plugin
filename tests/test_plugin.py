@@ -30,6 +30,27 @@ def plugin_dir(tmp_path: Path) -> Path:
     return package.stage(tmp_path / "plugin")
 
 
+def test_package_holds_only_what_the_plugin_reads(tmp_path: Path) -> None:
+    staged = package.stage(tmp_path / "plugin")
+    files = [path.relative_to(staged) for path in staged.rglob("*") if path.is_file()]
+
+    assert {path.parts[0] for path in files} == {
+        "plugin.json",
+        "main.py",
+        "README.md",
+        "LICENSE",
+        "src",
+    }
+    assert not [path for path in files if path.name.startswith(".")]
+    # The catalog generator fetches a web page and rewrites files, and needs
+    # packages the plugin does not declare. It must stay out of the package.
+    for path in files:
+        if path.suffix == ".py":
+            source = (staged / path).read_text(encoding="utf-8")
+            for name in ("urlopen", "bs4", "markdownify", "filelock", "subprocess"):
+                assert name not in source, f"{path} mentions {name}"
+
+
 def text_of(result) -> str:
     return "".join(getattr(block, "text", "") or "" for block in result.content)
 
