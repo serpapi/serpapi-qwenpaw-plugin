@@ -1,8 +1,10 @@
-name: Attach the plugin ZIP to a release
+name: Release the plugin ZIP
 
+# Pushing a version tag, such as v0.1.0, tests and builds the plugin and then
+# publishes the GitHub release with the ZIP already attached.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -35,8 +37,8 @@ jobs:
       - name: Test
         run: uv run pytest -m "not live"
 
-  attach:
-    name: Build, check, and attach the plugin ZIP
+  release:
+    name: Build, check, and release the plugin ZIP
     needs: test
     runs-on: ubuntu-latest
     permissions:
@@ -58,7 +60,7 @@ jobs:
       - name: Check that the tag matches the plugin version
         shell: bash
         env:
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           version="$(uv run python -c 'import json; print(json.load(open("plugin.json"))["version"])')"
           if [[ "${TAG}" != "v${version}" ]]; then
@@ -76,13 +78,21 @@ jobs:
           QWENPAW_WORKING_DIR="$RUNNER_TEMP/qwenpaw" uv run python -m qwenpaw.plugins.check \
             "$RUNNER_TEMP/plugin/serpapi-qwenpaw-plugin" --runtime
 
-      # The unversioned copy keeps the README's releases/latest/download URL stable.
-      - name: Attach the ZIP to the release
+      # The release is created with its ZIP, so the README's
+      # releases/latest/download URL never points at a release without the file.
+      # The unversioned copy keeps that URL the same for every version.
+      # A release that already exists for the tag gets the files attached instead.
+      - name: Publish the release with the ZIP
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.event.release.tag_name }}
+          TAG: ${{ github.ref_name }}
         run: |
           cp dist/serpapi-qwenpaw-plugin-*.zip dist/serpapi-qwenpaw-plugin.zip
-          gh release upload "${TAG}" dist/serpapi-qwenpaw-plugin-*.zip dist/serpapi-qwenpaw-plugin.zip \
-            --repo "${GITHUB_REPOSITORY}" --clobber
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+            gh release upload "${TAG}" dist/serpapi-qwenpaw-plugin-*.zip dist/serpapi-qwenpaw-plugin.zip \
+              --repo "${GITHUB_REPOSITORY}" --clobber
+          else
+            gh release create "${TAG}" dist/serpapi-qwenpaw-plugin-*.zip dist/serpapi-qwenpaw-plugin.zip \
+              --repo "${GITHUB_REPOSITORY}" --title "${TAG}" --generate-notes --verify-tag
+          fi
