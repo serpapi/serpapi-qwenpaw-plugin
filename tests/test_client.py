@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from typing import Any
 
 import httpx
@@ -27,7 +28,7 @@ def test_call_serpapi_defaults_to_markdown(serpapi_requests) -> None:
         "output": "md",
     }
     assert captured["headers"]["Accept"] == "text/markdown"
-    assert captured["timeout"] == 15.0
+    assert captured["timeout"] == 90.0
 
 
 def test_call_serpapi_allows_json_override(serpapi_requests) -> None:
@@ -48,14 +49,14 @@ def test_call_serpapi_allows_json_override(serpapi_requests) -> None:
     assert serpapi_requests[-1]["headers"]["Accept"] == "application/json"
 
 
-def test_extract_uses_the_longer_timeout(serpapi_requests) -> None:
+def test_extract_uses_the_extract_timeout(serpapi_requests) -> None:
     serpapi_requests.responder = lambda url, kwargs: httpx.Response(
         200, json={"markdown": "# Page"}
     )
 
     client.call_serpapi("extract", {"url": "https://example.com", "output": "json"}, api_key="k")
 
-    assert serpapi_requests[-1]["timeout"] == 60.0
+    assert serpapi_requests[-1]["timeout"] == client.EXTRACT_TIMEOUT_SECONDS == 90.0
 
 
 def test_caller_params_cannot_replace_the_key_or_engine(serpapi_requests) -> None:
@@ -139,11 +140,35 @@ def test_network_errors_never_include_the_request_url(monkeypatch) -> None:
     assert error.value.__cause__ is None
 
 
+def test_request_log_never_includes_the_key(monkeypatch, caplog) -> None:
+    # httpx logs every request URL at INFO, and the key travels in the query string.
+    # Only the transport is replaced, so httpx's own logging still runs.
+    monkeypatch.setattr(
+        httpx.HTTPTransport,
+        "handle_request",
+        lambda self, request: httpx.Response(200, json={"organic_results": []}),
+    )
+
+    with caplog.at_level(logging.INFO, logger="httpx"):
+        client.call_serpapi(
+            "google_light", {"q": "coffee", "output": "json"}, api_key="secret-key"
+        )
+
+    lines = [record.getMessage() for record in caplog.records if record.name == "httpx"]
+    assert lines, "httpx logged no request line; the test no longer covers the leak"
+    assert all("secret-key" not in line for line in lines)
+    assert "api_key=[redacted]" in lines[0]
+    # The filter is scoped to the request and leaves the shared logger as it was.
+    assert not any(
+        isinstance(item, client._RedactApiKey) for item in logging.getLogger("httpx").filters
+    )
+
+
 def test_http_200_markdown_error_is_bounded_and_redacted(serpapi_requests) -> None:
     message = "No results for secret-key " + "x" * 600
     body = "---\nsearch_metadata:\n  status: Success\n---\n\n## Error\n\n" + message
     body += "\n\n## Pagination\n\nUnrelated next section"
-    body = "﻿" + body.replace("\n", "\r\n")
+    body = "\ufeff" + body.replace("\n", "\r\n")
     serpapi_requests.responder = lambda url, kwargs: httpx.Response(
         200, text=body, headers={"content-type": "text/markdown"}
     )
