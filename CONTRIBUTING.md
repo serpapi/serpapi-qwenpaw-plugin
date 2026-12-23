@@ -29,11 +29,7 @@ The live suite makes real requests through the search and extract tools. It chec
 SERPAPI_API_KEY=your_private_api_key uv run pytest -m live
 ```
 
-Pull requests from branches in this repository to `master` run this live suite
-after the offline test matrix passes. The repository must have a
-`SERPAPI_API_KEY` GitHub Actions secret for the job to authenticate. GitHub does
-not expose Actions secrets to pull requests from forks or Dependabot, so the
-live job is intentionally skipped for those pull requests.
+CI runs only the offline suite, so the repository needs no SerpApi key. Run the live suite yourself before a release.
 
 To check the packaged plugin the way QwenPaw does, build the ZIP and run QwenPaw's plugin checker on its contents:
 
@@ -92,12 +88,13 @@ Pushing a version tag builds the plugin ZIP and publishes a GitHub release with 
 
    The tests fail when the two versions differ.
 
-2. Run the same checks used by CI:
+2. Run the same checks used by CI, and the live suite with your own key:
 
    ```bash
    uv sync --locked --dev
    uv run ruff check .
-   uv run pytest
+   uv run pytest -m "not live"
+   SERPAPI_API_KEY=your_private_api_key uv run pytest -m live
    uv run python scripts/package.py
    ```
 
