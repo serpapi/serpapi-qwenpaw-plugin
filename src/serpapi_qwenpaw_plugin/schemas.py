@@ -38,6 +38,7 @@ Required parameters:
     Searches check required engine parameters using the engine catalog and engine-specific rules.
     Flights need airports and dates, and directions need both endpoints.
     Hotels require stay dates and either a destination query or a property_token from an earlier result.
+    YouTube filters and queryless feeds can use sp alone. When paginating a text search, repeat the original search_query with sp.
     When any are missing, no search runs and the error names them.
 
 Examples:
@@ -60,7 +61,7 @@ Supported engines include (not limited to):
     - bing
     - yahoo
     - duckduckgo
-    - youtube_search
+    - youtube
     - baidu
     - ebay
 """
