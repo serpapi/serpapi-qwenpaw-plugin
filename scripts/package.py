@@ -38,6 +38,8 @@ def runtime_files() -> list[Path]:
             and "__pycache__" not in candidate.parts
             and candidate.suffix != ".pyc"
             and not candidate.name.endswith(".lock")
+            # Hidden files, such as the catalog manifest, are not read at run time.
+            and not candidate.name.startswith(".")
         )
     return files
 
