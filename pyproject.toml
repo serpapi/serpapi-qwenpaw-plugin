@@ -61,5 +61,5 @@ select = ["B", "E", "F", "I", "UP"]
 "src/serpapi_qwenpaw_plugin/schemas.py" = ["E501"]
 # Copied from serpapi-mcp (src/engine_catalog.py, src/engine_input_rules.py).
 # Keep them as close to upstream as possible so changes port in both directions.
-"src/serpapi_qwenpaw_plugin/engine_catalog.py" = ["E501"]
+"build-engines.py" = ["E501"]
 "src/serpapi_qwenpaw_plugin/engine_input_rules.py" = ["E501"]
