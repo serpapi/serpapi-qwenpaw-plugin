@@ -9,7 +9,7 @@ _PARSER = MarkdownIt("commonmark").enable("table")
 
 def response_error(markdown: str) -> str | None:
     """Read an API error section from a search response, excluding page content."""
-    markdown = markdown.removeprefix("﻿").replace("\r\n", "\n")
+    markdown = markdown.removeprefix("\ufeff").replace("\r\n", "\n")
     if not markdown.startswith("---\n"):
         return None
     tokens = _PARSER.parse(markdown)
