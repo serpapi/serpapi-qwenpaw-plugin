@@ -16,8 +16,7 @@ logger = logging.getLogger(__name__)
 
 API_KEY_ENV = "SERPAPI_API_KEY"
 ENDPOINT = "https://serpapi.com/search"
-# SerpApi can take up to 90 seconds to answer, and slow engines such as the
-# AI modes need most of it. serpapi-hermes-plugin uses 15 and 60 seconds.
+# SerpApi can take up to 90 seconds to answer a slow engine, such as an AI mode.
 TIMEOUT_SECONDS = 90.0
 EXTRACT_TIMEOUT_SECONDS = 90.0
 MISSING_API_KEY = (
