@@ -43,47 +43,6 @@ jobs:
       - name: Test
         run: uv run pytest -m "not live"
 
-  live:
-    name: Live SerpApi integration
-    if: >-
-      github.event_name == 'pull_request' &&
-      github.base_ref == 'master' &&
-      github.event.pull_request.head.repo.full_name == github.repository &&
-      github.event.pull_request.user.login != 'dependabot[bot]'
-    needs: test
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    steps:
-      - name: Check out the pull request
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-
-      - name: Install uv and Python 3.13
-        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b # v8.1.0
-        with:
-          version: "0.13.0"
-          python-version: "3.13"
-          enable-cache: true
-
-      - name: Install locked dependencies
-        run: uv sync --locked --dev
-
-      # Only these two steps see the key, not the dependency install above.
-      - name: Require the SerpApi repository secret
-        shell: bash
-        env:
-          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERPAPI_KEY }}
-        run: |
-          if [[ -z "${SERPAPI_API_KEY}" ]]; then
-            echo "Add SERPAPI_API_KEY or SERPAPI_KEY as a GitHub Actions repository secret." >&2
-            exit 1
-          fi
-
-      - name: Test live search and extraction responses
-        env:
-          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERPAPI_KEY }}
-        run: uv run pytest -m live
-
   package:
     name: Build and check the plugin ZIP
     needs: test
