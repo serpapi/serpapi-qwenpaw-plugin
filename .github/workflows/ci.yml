@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   pull_request:
   workflow_dispatch:
 
@@ -47,14 +47,12 @@ jobs:
     name: Live SerpApi integration
     if: >-
       github.event_name == 'pull_request' &&
-      github.base_ref == 'main' &&
+      github.base_ref == 'master' &&
       github.event.pull_request.head.repo.full_name == github.repository &&
       github.event.pull_request.user.login != 'dependabot[bot]'
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    env:
-      SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERPAPI_KEY }}
 
     steps:
       - name: Check out the pull request
@@ -70,8 +68,11 @@ jobs:
       - name: Install locked dependencies
         run: uv sync --locked --dev
 
+      # Only these two steps see the key, not the dependency install above.
       - name: Require the SerpApi repository secret
         shell: bash
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERPAPI_KEY }}
         run: |
           if [[ -z "${SERPAPI_API_KEY}" ]]; then
             echo "Add SERPAPI_API_KEY or SERPAPI_KEY as a GitHub Actions repository secret." >&2
@@ -79,6 +80,8 @@ jobs:
           fi
 
       - name: Test live search and extraction responses
+        env:
+          SERPAPI_API_KEY: ${{ secrets.SERPAPI_API_KEY || secrets.SERPAPI_KEY }}
         run: uv run pytest -m live
 
   package:
