@@ -1,0 +1,31 @@
+{
+  "id": "serpapi",
+  "name": "SerpApi",
+  "version": "0.1.0",
+  "type": "tool",
+  "description": "Live search results from Google, Bing, Amazon, YouTube, Google Maps, News, Flights, Hotels, and every other SerpApi engine, plus web page extraction, map, and crawl.",
+  "description_i18n": {
+    "en-US": "Live search results from Google, Bing, Amazon, YouTube, Google Maps, News, Flights, Hotels, and every other SerpApi engine, plus web page extraction, map, and crawl.",
+    "zh-CN": "通过 SerpApi 获取 Google、Bing、Amazon、YouTube、Google 地图、新闻、航班、酒店等所有 SerpApi 引擎的实时搜索结果，并可提取、映射和爬取网页。"
+  },
+  "author": "SerpApi",
+  "license": "MIT",
+  "entry": {
+    "backend": "main.py"
+  },
+  "dependencies": ["httpx>=0.27.0", "markdown-it-py>=3.0.0,<5"],
+  "qwenpaw_version": {
+    "min": "2.3.0",
+    "max": "3.0.0"
+  },
+  "sdk": {
+    "version": "1.0.0",
+    "capabilities": ["tools"]
+  },
+  "meta": {
+    "homepage": "https://serpapi.com",
+    "repository": "https://github.com/serpapi/serpapi-qwenpaw-plugin",
+    "api_key_url": "https://serpapi.com/manage-api-key",
+    "api_key_env": "SERPAPI_API_KEY"
+  }
+}

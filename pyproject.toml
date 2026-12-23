@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=77,<83"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serpapi-qwenpaw-plugin"
+version = "0.1.0"
+description = "SerpApi plugin for QwenPaw: search every SerpApi engine and extract web pages"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SerpApi" }]
+keywords = ["qwenpaw", "plugin", "serpapi", "web-search", "extract", "markdown"]
+# Keep these in step with plugin.json. QwenPaw itself requires both packages,
+# so the ranges match its own and a plugin install never replaces them.
+dependencies = [
+  "httpx>=0.27.0",
+  "markdown-it-py>=3.0.0,<5",
+]
+
+[project.urls]
+Homepage = "https://github.com/serpapi/serpapi-qwenpaw-plugin"
+Repository = "https://github.com/serpapi/serpapi-qwenpaw-plugin"
+Issues = "https://github.com/serpapi/serpapi-qwenpaw-plugin/issues"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<10",
+  "ruff>=0.12,<1",
+  "qwenpaw>=2.3.0,<3",
+]
+catalog = [
+  "beautifulsoup4>=4.12.0",
+  "markdownify>=0.14.1",
+  "filelock>=3.20,<5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+serpapi_qwenpaw_plugin = ["engines/*.json", "engines/.catalog"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+markers = [
+  "live: makes real SerpApi requests and requires SERPAPI_API_KEY",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["B", "E", "F", "I", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Descriptions are model-facing prose and keep serpapi-mcp's line breaks.
+"src/serpapi_qwenpaw_plugin/schemas.py" = ["E501"]
+# Copied from serpapi-mcp (src/engine_catalog.py, src/engine_input_rules.py).
+# Keep them as close to upstream as possible so changes port in both directions.
+"src/serpapi_qwenpaw_plugin/engine_catalog.py" = ["E501"]
+"src/serpapi_qwenpaw_plugin/engine_input_rules.py" = ["E501"]
