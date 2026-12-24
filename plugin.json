@@ -3,10 +3,10 @@
   "name": "SerpApi",
   "version": "0.1.0",
   "type": "tool",
-  "description": "Live search results from Google, Bing, Amazon, YouTube, Google Maps, News, Flights, Hotels, and every other SerpApi engine, plus web page extraction, map, and crawl.",
+  "description": "Live search results from Google, Bing, Amazon, LinkedIn, YouTube, Google Maps, News, Flights, Hotels, and 200+ other search engines. It also reads, maps, and crawls web pages.",
   "description_i18n": {
-    "en-US": "Live search results from Google, Bing, Amazon, YouTube, Google Maps, News, Flights, Hotels, and every other SerpApi engine, plus web page extraction, map, and crawl.",
-    "zh-CN": "通过 SerpApi 获取 Google、Bing、Amazon、YouTube、Google 地图、新闻、航班、酒店等所有 SerpApi 引擎的实时搜索结果，并可提取、映射和爬取网页。"
+    "en-US": "Live search results from Google, Bing, Amazon, LinkedIn, YouTube, Google Maps, News, Flights, Hotels, and 200+ other search engines. It also reads, maps, and crawls web pages.",
+    "zh-CN": "实时获取 Google、Bing、Amazon、LinkedIn、YouTube、Google 地图、新闻、航班、酒店以及其他 200 多个搜索引擎的搜索结果，还能读取网页、列出网站链接和爬取网站。"
   },
   "author": "SerpApi",
   "license": "MIT",
