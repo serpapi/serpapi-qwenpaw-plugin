@@ -1,7 +1,7 @@
 {
   "id": "serpapi",
   "name": "SerpApi",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "tool",
   "description": "Live search results from Google, Bing, Amazon, LinkedIn, YouTube, Google Maps, News, Flights, Hotels, and 200+ other search engines. It also reads, maps, and crawls web pages.",
   "description_i18n": {
