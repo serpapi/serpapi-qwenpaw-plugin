@@ -114,7 +114,7 @@ Don't create the release on GitHub first. The workflow creates it only after the
 
 The QwenPaw Plugin Market is hosted on the [AgentScope Platform](https://platform.agentscope.io/plugins). After a release, publish the same version there:
 
-1. Sign in to the AgentScope Platform with the `serpapi` GitHub account, so the listing's owner matches the plugin's author. QwenPaw then offers updates to users who installed from a URL too.
+1. Sign in to the AgentScope Platform with the account that owns the SerpApi listing. The listing's ID includes that account's name, so every version must come from the same account.
 2. Upload the release's `serpapi-qwenpaw-plugin-<version>.zip`, or give the release asset's URL. Don't upload a ZIP built locally: `scripts/package.py` packages the working tree, which can differ from the released commit.
 3. Add the changelog for the version.
 
