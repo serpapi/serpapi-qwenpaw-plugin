@@ -29,7 +29,7 @@ The live suite makes real requests through the search and extract tools. It chec
 SERPAPI_API_KEY=your_private_api_key uv run pytest -m live
 ```
 
-CI runs only the offline suite, so the repository needs no SerpApi key. Run the live suite yourself before a release.
+A plain `uv run pytest` also skips the live suite, so an exported key never spends credits by accident. CI runs only the offline suite, so the repository needs no SerpApi key. Run the live suite yourself before a release.
 
 To check the packaged plugin the way QwenPaw does, build the ZIP and run QwenPaw's plugin checker on its contents:
 
@@ -47,8 +47,8 @@ Keep these files close to their sources, so fixes can move between the plugins:
 |---|---|
 | `src/serpapi_qwenpaw_plugin/client.py` | `client.py` in [serpapi-hermes-plugin](https://github.com/serpapi/serpapi-hermes-plugin) |
 | `src/serpapi_qwenpaw_plugin/markdown.py` | `response_error` from `markdown.py` in serpapi-hermes-plugin |
-| `src/serpapi_qwenpaw_plugin/engine_input_rules.py` | `src/engine_input_rules.py` in [serpapi-mcp](https://github.com/serpapi/serpapi-mcp), as of version 2.4.0. It names UTF-8 when it reads the catalog. |
-| `build-engines.py` | `src/engine_catalog.py` and `build-engines.py` in serpapi-mcp, as of version 2.4.0. `src/serpapi_qwenpaw_plugin/engine_catalog.py` keeps only the catalog's location. |
+| `src/serpapi_qwenpaw_plugin/engine_input_rules.py` | `src/engine_input_rules.py` in [serpapi-mcp](https://github.com/serpapi/serpapi-mcp), as of commit `70ead08` (2026-12-23). It names UTF-8 when it reads the catalog. |
+| `build-engines.py` | `src/engine_catalog.py` and `build-engines.py` in serpapi-mcp, as of commit `70ead08` (2026-12-23). `src/serpapi_qwenpaw_plugin/engine_catalog.py` keeps only the catalog's location. |
 | `src/serpapi_qwenpaw_plugin/tools.py` and `schemas.py` | The `search` and `extract` tools and the engine resources in serpapi-mcp. MCP clients read resources only when asked, but `serpapi_engines` is a tool the model can call, so the descriptions tell it to skip the lookup for a web search. |
 
 QwenPaw-specific code lives in `plugin.py`, `main.py`, and `plugin.json`.

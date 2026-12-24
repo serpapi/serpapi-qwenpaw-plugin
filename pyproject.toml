@@ -43,7 +43,8 @@ where = ["src"]
 serpapi_qwenpaw_plugin = ["engines/*.json", "engines/.catalog"]
 
 [tool.pytest.ini_options]
-addopts = "-q"
+# Live tests spend SerpApi credits, so they run only when asked for: pytest -m live
+addopts = "-q -m 'not live'"
 testpaths = ["tests"]
 markers = [
   "live: makes real SerpApi requests and requires SERPAPI_API_KEY",
