@@ -16,7 +16,7 @@
   "dependencies": ["httpx>=0.27.0", "markdown-it-py>=3.0.0,<5"],
   "qwenpaw_version": {
     "min": "2.3.0",
-    "max": "3.0.0"
+    "max": "2.99.0"
   },
   "sdk": {
     "version": "1.0.0",
