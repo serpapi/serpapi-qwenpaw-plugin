@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import os
 from typing import Any
 
@@ -29,20 +30,27 @@ def _result(output: tools.TextResult) -> ToolResult:
 
 
 class Plugin:
-    def search(self, call: ToolContext, arguments: dict[str, Any]) -> ToolResult:
+    # The search and extract handlers are async and wait for SerpApi in a worker
+    # thread, as serpapi-mcp does. QwenPaw can then stop a call at once when a chat
+    # is stopped or the plugin is updated. It cannot stop a synchronous handler
+    # until the HTTP request ends.
+
+    async def search(self, call: ToolContext, arguments: dict[str, Any]) -> ToolResult:
         del call
         return _result(
-            tools.search(
+            await asyncio.to_thread(
+                tools.search,
                 arguments.get("params"),
                 arguments.get("mode", "complete"),
                 api_key=_api_key(),
             )
         )
 
-    def extract(self, call: ToolContext, arguments: dict[str, Any]) -> ToolResult:
+    async def extract(self, call: ToolContext, arguments: dict[str, Any]) -> ToolResult:
         del call
         return _result(
-            tools.extract(
+            await asyncio.to_thread(
+                tools.extract,
                 arguments.get("params"),
                 arguments.get("mode", "complete"),
                 api_key=_api_key(),

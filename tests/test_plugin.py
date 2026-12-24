@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import importlib.util
 import json
+import threading
 from pathlib import Path
 
 import httpx
@@ -119,10 +120,12 @@ def test_missing_key_and_api_errors_reach_the_agent(
                 401, json={"error": "Invalid API key secret-key."}
             )
             # QwenPaw applies a saved environment variable without reloading plugins.
-            monkeypatch.setenv("SERPAPI_API_KEY", "secret-key")
+            # A pasted key often carries a space or a line break.
+            monkeypatch.setenv("SERPAPI_API_KEY", "  secret-key\n")
             rejected = await host.call_tool("serpapi_search", {"params": {"q": "coffee"}})
             assert rejected.is_error
             assert text_of(rejected) == "Error: SerpApi rejected the API key"
+            assert serpapi_requests[-1]["params"]["api_key"] == "secret-key"
 
     asyncio.run(scenario())
 
@@ -144,13 +147,59 @@ def test_plugin_can_be_reinstalled_and_updated(
         async with PluginTestHost(tmp_path / "host") as host:
             assert (await host.install(current)).ok
             reinstalled = await host.install(current, replace=True)
-            assert reinstalled.ok, reinstalled.diagnostics
+            assert reinstalled.ok, reinstalled.errors
             updated = await host.install(newer, replace=True)
-            assert updated.ok, updated.diagnostics
+            assert updated.ok, updated.errors
             assert updated.version == "99.0.0"
 
             result = await host.call_tool("serpapi_search", {"params": {"q": "coffee"}})
             assert not result.is_error, text_of(result)
             assert serpapi_requests[-1]["params"]["api_key"] == "env-key"
+
+    asyncio.run(scenario())
+
+
+def test_qwenpaw_can_stop_a_search_that_is_still_waiting(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    # QwenPaw cannot stop a synchronous handler before its HTTP request ends,
+    # which can take as long as the request timeout. Until then a stopped chat
+    # keeps running and the plugin cannot be updated.
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    waiting, release = threading.Event(), threading.Event()
+
+    def slow(url, kwargs):
+        waiting.set()
+        release.wait(30)
+        return httpx.Response(200, json={"organic_results": []})
+
+    serpapi_requests.responder = slow
+
+    async def start_search(host) -> asyncio.Task:
+        waiting.clear()
+        call = asyncio.create_task(
+            host.call_tool("serpapi_search", {"params": {"q": "coffee"}})
+        )
+        assert await asyncio.to_thread(waiting.wait, 10)
+        return call
+
+    async def scenario() -> None:
+        try:
+            async with PluginTestHost(tmp_path / "host") as host:
+                context = await host.load(plugin_dir)
+
+                call = await start_search(host)
+                call.cancel()
+                done, _ = await asyncio.wait({call}, timeout=2)
+                assert done, "the search was still running 2 seconds after it was stopped"
+                assert call.cancelled()
+
+                call = await start_search(host)
+                reloaded = await host.reload(context.plugin_id, interrupt_tasks=True)
+                assert reloaded.ok, reloaded.errors
+                await asyncio.wait({call}, timeout=2)
+                assert call.done()
+        finally:
+            release.set()
 
     asyncio.run(scenario())
