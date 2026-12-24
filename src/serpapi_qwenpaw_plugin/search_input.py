@@ -14,7 +14,12 @@ from .engine_input_rules import get_search_input_spec
 
 def search_input_error(params: dict[str, Any]) -> str | None:
     """Return an error naming invalid or missing engine parameters, if any."""
-    spec = get_search_input_spec(params)
+    try:
+        spec = get_search_input_spec(params)
+    except OSError:
+        # An engine name too long to be a file name is not in the catalog.
+        # SerpApi answers it like any other unknown engine.
+        spec = None
     if spec is None:
         return None
     error = spec.validation_error(params)

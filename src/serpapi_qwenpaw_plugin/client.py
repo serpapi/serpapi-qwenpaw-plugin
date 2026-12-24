@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 from collections.abc import Iterator, Mapping
@@ -90,6 +91,17 @@ def _redact_response(value: Any, api_key: str) -> Any:
     return value
 
 
+def _query_value(value: Any) -> Any:
+    """Send a list or object as JSON text.
+
+    SerpApi reads structured parameters, such as Google Flights'
+    `multi_city_json`, as a JSON string. A model often passes the list itself.
+    """
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, separators=(",", ":"), ensure_ascii=False)
+    return value
+
+
 def call_serpapi(
     engine: str, params: Mapping[str, Any], *, api_key: str
 ) -> dict[str, Any] | str:
@@ -98,7 +110,7 @@ def call_serpapi(
         raise SerpApiError(MISSING_API_KEY)
 
     request_params = {
-        key: value
+        key: _query_value(value)
         for key, value in params.items()
         if key not in {"api_key", "engine"} and value is not None and value != ""
     }

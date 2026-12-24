@@ -5,7 +5,8 @@ import json
 import httpx
 import pytest
 
-from serpapi_qwenpaw_plugin import tools
+from serpapi_qwenpaw_plugin import engine_catalog, tools
+from serpapi_qwenpaw_plugin.engine_input_rules import get_search_input_spec
 
 KEY = "secret-key"
 
@@ -148,11 +149,12 @@ def test_alternative_parameters_satisfy_a_requirement(serpapi_requests) -> None:
         {"engine": "google_images", "tbs": "rimg:CabcDEF"},
         {"engine": "google", "udm": "2", "tbs": "rimg:CabcDEF"},
         {"engine": "google_shopping_light", "shoprs": "CAEYAyoG"},
+        {"engine": "bing_reverse_image", "image_id": "OIP.abc123"},
     ],
 )
 def test_follow_up_searches_without_a_query_are_sent(serpapi_requests, params) -> None:
     # Each uses a token or filter from an earlier result in place of a query,
-    # as serpapi-mcp 2.4.0 allows.
+    # as serpapi-mcp allows.
     result = tools.search(params, api_key=KEY)
 
     assert not result.is_error, result.content
@@ -180,12 +182,57 @@ def test_unknown_engines_are_left_to_serpapi(serpapi_requests) -> None:
 
 
 def test_missing_key_is_reported_after_parameter_checks(serpapi_requests) -> None:
+    # With both problems present, the agent first hears about the parameter.
+    incomplete = tools.search({"engine": "youtube"}, api_key="")
+
+    assert incomplete.is_error
+    assert "search_query" in incomplete.content
+    assert "SERPAPI_API_KEY" not in incomplete.content
+
     result = tools.search({"q": "coffee"}, api_key="")
 
     assert result.is_error
     assert result.content.startswith("Error: SERPAPI_API_KEY is not set.")
     assert "https://serpapi.com/manage-api-key" in result.content
     assert not serpapi_requests
+
+
+def test_an_engine_name_too_long_for_a_file_name_is_not_a_crash(serpapi_requests) -> None:
+    # Path.is_file() raises OSError for such a name, and the error text held
+    # the plugin's install path.
+    name = "a" * 300
+
+    lookup = tools.engines(name)
+    assert lookup.is_error
+    assert lookup.content.startswith("Error: Unknown engine:")
+
+    # Search leaves it to SerpApi, as it does for any engine not in the catalog.
+    tools.search({"engine": name, "q": "coffee"}, api_key=KEY)
+    assert serpapi_requests[-1]["params"]["engine"] == name
+
+
+# Google Maps' type is optional in the Playground; marking it required must not matter.
+@pytest.mark.parametrize("flags", [{}, {"required": True}], ids=["optional", "required"])
+def test_serpapi_defaults_do_not_change_what_search_asks_for(tmp_path, monkeypatch, flags) -> None:
+    schemas = {
+        "google_maps": {
+            "type": {"type": "select", "options": ["search", "place"], "default": "search", **flags}
+        },
+        "fixture_engine": {
+            "q": {"required": True, "description": "Query"},
+            "num": {"required": True, "default": "10", "description": "Results"},
+        },
+    }
+    for engine, params in schemas.items():
+        schema = {"engine": engine, "params": params, "common_params": {}}
+        (tmp_path / f"{engine}.json").write_text(json.dumps(schema), encoding="utf-8")
+    monkeypatch.setattr(engine_catalog, "ENGINES_DIR", tmp_path)
+
+    # The Google Maps rule asks for a blank type; no default cancels a rule.
+    maps = {"engine": "google_maps", "type": ""}
+    assert get_search_input_spec(maps).missing_fields(maps) == ["type"]
+    # A SerpApi default still releases the catalog's own required flag.
+    assert list(get_search_input_spec({"engine": "fixture_engine"}).fields) == ["q"]
 
 
 def test_unexpected_failures_are_tool_errors_without_the_key(monkeypatch) -> None:
@@ -228,6 +275,20 @@ def test_extract_compact_json_keeps_markdown_and_error(serpapi_requests) -> None
     )
 
     assert json.loads(result.content) == {"markdown": "# Example"}
+
+
+@pytest.mark.parametrize(
+    "extra", [{"json_restrictor": "markdown,links"}, {"include_markdown": "false"}]
+)
+def test_extract_compact_json_keeps_what_the_caller_selected(serpapi_requests, extra) -> None:
+    payload = {"markdown": "# Example", "links": [{"url": "https://example.com/a"}]}
+    serpapi_requests.responder = lambda url, kwargs: httpx.Response(200, json=payload)
+
+    result = tools.extract(
+        {"url": "https://example.com", "output": "json", **extra}, "compact", api_key=KEY
+    )
+
+    assert json.loads(result.content) == payload
 
 
 def test_extract_complete_returns_full_json(serpapi_requests) -> None:
@@ -280,6 +341,11 @@ def test_engine_schema_hides_the_api_key_parameter() -> None:
     "engine, message",
     [
         ("../client", "Error: Invalid engine name: '../client'. Expected [a-z0-9_]+."),
+        (
+            "google/../google",
+            "Error: Invalid engine name: 'google/../google'. Expected [a-z0-9_]+.",
+        ),
+        ("google\n", "Error: Invalid engine name: 'google\\n'. Expected [a-z0-9_]+."),
         (
             "altavista",
             "Error: Unknown engine: 'altavista'. "

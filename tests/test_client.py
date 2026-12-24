@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -72,6 +73,23 @@ def test_caller_params_cannot_replace_the_key_or_engine(serpapi_requests) -> Non
     assert "gl" not in params
 
 
+def test_lists_and_objects_are_sent_as_json_text(serpapi_requests) -> None:
+    # SerpApi reads multi_city_json as a JSON string. httpx would send a list as
+    # repeated parameters holding Python's own text form of each item.
+    legs = [
+        {"departure_id": "CDG", "arrival_id": "NRT", "date": "2027-03-03"},
+        {"departure_id": "NRT", "arrival_id": "LAX", "date": "2027-03-10"},
+    ]
+
+    client.call_serpapi(
+        "google_flights", {"multi_city_json": legs, "type": 3, "output": "json"}, api_key="k"
+    )
+
+    params = serpapi_requests[-1]["params"]
+    assert json.loads(params["multi_city_json"]) == legs
+    assert params["type"] == 3
+
+
 def test_missing_key_sends_no_request(serpapi_requests) -> None:
     with pytest.raises(client.SerpApiError, match="SERPAPI_API_KEY is not set"):
         client.call_serpapi("google_light", {"q": "coffee"}, api_key="")
@@ -140,6 +158,37 @@ def test_network_errors_never_include_the_request_url(monkeypatch) -> None:
     assert error.value.__cause__ is None
 
 
+def test_a_redirect_is_not_followed_and_its_error_has_no_key(monkeypatch) -> None:
+    # Following a redirect would send the key, which is in the query string, to
+    # another host. httpx's own error text for a 3xx answer holds the full URL.
+    requests = []
+
+    def redirect(self, request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        return httpx.Response(
+            302, headers={"location": f"https://example.com/?{request.url.query.decode()}"}
+        )
+
+    monkeypatch.setattr(httpx.HTTPTransport, "handle_request", redirect)
+
+    with pytest.raises(client.SerpApiError) as error:
+        client.call_serpapi("google_light", {"q": "coffee"}, api_key="secret-key")
+
+    assert str(error.value) == "SerpApi request failed (HTTP 302)"
+    assert error.value.__cause__ is None
+    assert [request.url.host for request in requests] == ["serpapi.com"]
+
+
+@pytest.mark.parametrize("body", ["[]", '"text"', "7"])
+def test_json_that_is_not_an_object_is_an_error(serpapi_requests, body: str) -> None:
+    serpapi_requests.responder = lambda url, kwargs: httpx.Response(
+        200, text=body, headers={"content-type": "application/json"}
+    )
+
+    with pytest.raises(client.SerpApiError, match="unexpected response"):
+        client.call_serpapi("google_light", {"q": "coffee", "output": "json"}, api_key="k")
+
+
 def test_request_log_never_includes_the_key(monkeypatch, caplog) -> None:
     # httpx logs every request URL at INFO, and the key travels in the query string.
     # Only the transport is replaced, so httpx's own logging still runs.
@@ -187,6 +236,11 @@ def test_http_200_markdown_error_is_bounded_and_redacted(serpapi_requests) -> No
             "google_news_light",
             "---\nengine: google_news_light\n---\n\n"
             "## News Results\n\n| Title |\n| --- |\n| Error |\n\n```\n## Error\n```",
+        ),
+        (
+            "google_news_light",
+            "---\nengine: google_news_light\n---\n\n"
+            "## News Results\n\n> ## Error\n>\n> A quoted heading from a result.",
         ),
     ],
 )

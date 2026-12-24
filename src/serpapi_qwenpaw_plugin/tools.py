@@ -142,7 +142,11 @@ def engines(engine: str | None = None) -> TextResult:
             f"Error: Invalid engine name: {engine!r}. Expected [a-z0-9_]+.", is_error=True
         )
     path = engine_catalog.ENGINES_DIR / f"{engine}.json"
-    if not path.is_file():
+    try:
+        known = path.is_file()
+    except OSError:  # for example, a name too long to be a file name
+        known = False
+    if not known:
         return TextResult(
             f"Error: Unknown engine: {engine!r}. "
             "Call serpapi_engines without an engine for the full list.",
