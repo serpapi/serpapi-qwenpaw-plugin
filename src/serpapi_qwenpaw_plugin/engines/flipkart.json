@@ -23,7 +23,8 @@
         "newest",
         "discount"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `relevance`. Available options: `relevance` - Relevance `popularity` - Popularity `price_asc` - Price: low to high `price_desc` - Price: high to low `newest` - Newest first `discount` - Discount Like on Flipkart, `discount` is available for some searches only (e.g., `headphones`), and searches in a category without q have no `relevance`: Flipkart then sorts the results its default way.",
+      "default": "relevance",
+      "description": "Parameter defines the sorting of the results. It defaults to `relevance`. Available options: `relevance` - Relevance (default) `popularity` - Popularity `price_asc` - Price: low to high `price_desc` - Price: high to low `newest` - Newest first `discount` - Discount Like on Flipkart, `discount` is available for some searches only (e.g., `headphones`), and searches in a category without q have no `relevance`: Flipkart then sorts the results its default way.",
       "group": "advanced_filters"
     },
     "facet": {
@@ -42,11 +43,13 @@
     },
     "spelling": {
       "type": "checkbox",
+      "default": "true",
       "description": "Parameter defines whether to fix the spelling of misspelled queries, like Flipkart. It can be set to `true` (default) to search for the spelling fix (e.g., `iphone` for `iphnoe`), as shown in `search_information.spelling_fix`, or `false` to search for the query as typed, like the Show results for iphnoe instead link on Flipkart.",
       "group": "advanced_filters"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Flipkart returns 24 or 40 results per page, depending on the category, and up to 1,000 results per search: up to 41 pages.",
       "group": "pagination"
     }
@@ -59,15 +62,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Flipkart results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -76,6 +84,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

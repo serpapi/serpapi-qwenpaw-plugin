@@ -33,24 +33,27 @@
         "sv-se",
         "en-gb"
       ],
-      "description": "Parameter defines the Vrbo site to use, as the locale in its URLs (e.g., `en-gb` for `www.vrbo.com/en-gb`). Each site has a single language and currency, which the results are in. It defaults to `en-us`. Available options: `en-us` - United States - English (USD) `en-au` - Australia - English (AUD) `de-at` - Austria - German (EUR) `pt-br` - Brazil - Portuguese (BRL) `en-ca` - Canada - English (CAD) `fr-ca` - Canada - French (CAD) `da-dk` - Denmark - Danish (DKK) `fi-fi` - Finland - Finnish (EUR) `el-gr` - Greece - Greek (EUR) `it-it` - Italy - Italian (EUR) `ja-jp` - Japan - Japanese (JPY) `es-mx` - Mexico - Spanish (MXN) `nl-nl` - Netherlands - Dutch (EUR) `en-nz` - New Zealand - English (NZD) `no-no` - Norway - Norwegian (NOK) `pt-pt` - Portugal - Portuguese (EUR) `en-sg` - Singapore - English (SGD) `es-es` - Spain - Spanish (EUR) `sv-se` - Sweden - Swedish (SEK) `en-gb` - United Kingdom - English (GBP)",
+      "default": "en-us",
+      "description": "Parameter defines the Vrbo site to use, as the locale in its URLs (e.g., `en-gb` for `www.vrbo.com/en-gb`). Each site has a single language and currency, which the results are in. It defaults to `en-us`. Available options: `en-us` - United States - English (USD) (default) `en-au` - Australia - English (AUD) `de-at` - Austria - German (EUR) `pt-br` - Brazil - Portuguese (BRL) `en-ca` - Canada - English (CAD) `fr-ca` - Canada - French (CAD) `da-dk` - Denmark - Danish (DKK) `fi-fi` - Finland - Finnish (EUR) `el-gr` - Greece - Greek (EUR) `it-it` - Italy - Italian (EUR) `ja-jp` - Japan - Japanese (JPY) `es-mx` - Mexico - Spanish (MXN) `nl-nl` - Netherlands - Dutch (EUR) `en-nz` - New Zealand - English (NZD) `no-no` - Norway - Norwegian (NOK) `pt-pt` - Portugal - Portuguese (EUR) `en-sg` - Singapore - English (SGD) `es-es` - Spain - Spanish (EUR) `sv-se` - Sweden - Swedish (SEK) `en-gb` - United Kingdom - English (GBP)",
       "group": "localization"
     },
     "check_in_date": {
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-10`). It must be used together with check\\_out\\_date. When dates aren't set, Vrbo prices each property for dates it suggests, and finds far fewer properties.",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-24`). It must be used together with check\\_out\\_date. When dates aren't set, Vrbo prices each property for dates it suggests, and finds far fewer properties.",
       "group": "dates_and_guests"
     },
     "check_out_date": {
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-13`). It must be used together with check\\_in\\_date, and be later than it.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-27`). It must be used together with check\\_in\\_date, and be later than it.",
       "group": "dates_and_guests"
     },
     "adults": {
       "type": "number",
+      "default": "2",
       "description": "Parameter defines the number of adults, from `1` to `50`. It defaults to `2`.",
       "group": "dates_and_guests"
     },
     "children": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the number of children, from `0` (default) to `20`. Their ages must be set with children\\_ages.",
       "group": "dates_and_guests"
     },
@@ -67,7 +70,8 @@
         "guest_rating",
         "review_count"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended `price_low_to_high` - Price: low to high `price_high_to_low` - Price: high to low `guest_rating` - Guest rating `review_count` - Number of reviews",
+      "default": "recommended",
+      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended (default) `price_low_to_high` - Price: low to high `price_high_to_low` - Price: high to low `guest_rating` - Guest rating `review_count` - Number of reviews",
       "group": "advanced_filters"
     },
     "min_price": {
@@ -136,16 +140,19 @@
     },
     "premier_host": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show properties of Premier Hosts, hosts Vrbo recognizes for great experiences. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "instant_confirmation": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show properties that can be booked without waiting for the host's approval. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Vrbo returns up to 50 results per page.",
       "group": "pagination"
     }
@@ -158,15 +165,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Vrbo results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -175,6 +187,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

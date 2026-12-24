@@ -2079,12 +2079,13 @@
         "ZM",
         "ZW"
       ],
-      "required": true,
+      "default": "US",
       "description": "Parameter defines the location from where you want the search to originate. It defaults to `US` (activated when the value of geo parameter is not set or empty). Head to the Google Trends Trending Now Locations for a full list of supported locations.",
       "group": "search_query"
     },
     "hours": {
       "type": "number",
+      "default": "24",
       "description": "Parameter defines the number of past hours to retrieve the results for. It defaults to `24` (Past 24 hours). It can be set to: -`4` (Past 4 hours) -`24` (Past 24 hours) -`48` (Past 48 hours) -`168` (Past 7 days).",
       "group": "advanced_parameters"
     },
@@ -2094,79 +2095,79 @@
       "options": [
         [
           "1",
-          "Autos and Vehicles - 1"
+          "Autos and Vehicles"
         ],
         [
           "2",
-          "Beauty and Fashion - 2"
+          "Beauty and Fashion"
         ],
         [
           "3",
-          "Business and Finance - 3"
+          "Business and Finance"
         ],
         [
           "20",
-          "Climate - 20"
+          "Climate"
         ],
         [
           "4",
-          "Entertainment - 4"
+          "Entertainment"
         ],
         [
           "5",
-          "Food and Drink - 5"
+          "Food and Drink"
         ],
         [
           "6",
-          "Games - 6"
+          "Games"
         ],
         [
           "7",
-          "Health - 7"
+          "Health"
         ],
         [
           "8",
-          "Hobbies and Leisure - 8"
+          "Hobbies and Leisure"
         ],
         [
           "9",
-          "Jobs and Education - 9"
+          "Jobs and Education"
         ],
         [
           "10",
-          "Law and Government - 10"
+          "Law and Government"
         ],
         [
           "11",
-          "Other - 11"
+          "Other"
         ],
         [
           "13",
-          "Pets and Animals - 13"
+          "Pets and Animals"
         ],
         [
           "14",
-          "Politics - 14"
+          "Politics"
         ],
         [
           "15",
-          "Science - 15"
+          "Science"
         ],
         [
           "16",
-          "Shopping - 16"
+          "Shopping"
         ],
         [
           "17",
-          "Sports - 17"
+          "Sports"
         ],
         [
           "18",
-          "Technology - 18"
+          "Technology"
         ],
         [
           "19",
-          "Travel and Transportation - 19"
+          "Travel and Transportation"
         ]
       ],
       "description": "Parameter allows results to be filtered by a specific category. E.g. category\\_id:`18` will return only results from the \"Technology\" category. Head to the Google Trends Trending Now Categories for the full list of supported categories.",
@@ -2175,6 +2176,7 @@
     "only_active": {
       "required": false,
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter filters results to only include those that are currently active.",
       "group": "advanced_parameters"
     },
@@ -2826,6 +2828,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Trends Trending Now search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French), optionally followed by a two-letter or three-digit region code (e.g., `en-gb` for British English, or `es-419` for Latin American Spanish). Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     },
@@ -2870,15 +2873,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Trends Trending Now results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -2887,6 +2895,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

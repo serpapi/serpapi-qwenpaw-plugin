@@ -16,6 +16,7 @@
         "yandex.uz",
         "yandex.com.tr"
       ],
+      "default": "yandex.com",
       "description": "Parameter defines the Yandex Videos domain to use. It defaults to `yandex.com`. Head to the Yandex domains for a full list of supported Yandex domains.",
       "group": "localization"
     },
@@ -26,12 +27,13 @@
         "medium",
         "long"
       ],
-      "description": "Parameter is used for filtering videos by duration. It can be set to: `short` - Less than 10 minutes `medium` - 10-65 minutes `long` - More than 65 minutes",
+      "description": "Parameter is used for filtering videos by duration. Available options: `short` - Less than 10 minutes `medium` - 10-65 minutes `long` - More than 65 minutes",
       "group": "advanced_yandex_videos_parameters"
     },
     "hd": {
       "type": "checkbox",
-      "description": "Parameter is used for filtering videos by quality.",
+      "default": "0",
+      "description": "Parameter is used for filtering videos by quality. It can be set to `1` to show only HD videos, or `0` (default) to show videos of any quality.",
       "group": "advanced_yandex_videos_parameters"
     },
     "within": {
@@ -62,6 +64,7 @@
           "Last month"
         ]
       ],
+      "default": "0",
       "description": "Parameter is used to limit the search results to specific time period. It defaults to `all time`",
       "group": "advanced_yandex_videos_parameters"
     },
@@ -84,20 +87,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Yandex Videos results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -106,6 +115,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

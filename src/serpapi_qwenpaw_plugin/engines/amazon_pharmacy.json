@@ -12,6 +12,7 @@
         "en_US",
         "es_US"
       ],
+      "default": "en_US",
       "description": "Parameter defines the language to use for the search. It can be set to `en_US` (English, default) or `es_US` (Spanish – Translated).",
       "group": "localization"
     },
@@ -29,6 +30,7 @@
         "date-desc-rank",
         "exact-aware-popularity-rank"
       ],
+      "default": "relevancerank",
       "description": "Parameter is used for sorting results. Available options: `relevancerank` - Featured (default) `price-asc-rank` - Price: Low to High `price-desc-rank` - Price: High to Low `review-rank` - Avg. Customer Review `date-desc-rank` - Newest Arrivals `exact-aware-popularity-rank` - Best Sellers Amazon Pharmacy returns a different set of results when they're sorted, often a smaller one, and its price order is approximate.",
       "group": "advanced_amazon_parameters"
     },
@@ -38,11 +40,13 @@
     },
     "dc": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to `true` to exclude these results, or `false` to include them (default).",
       "group": "advanced_filters"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the page number. It defaults to `1` and must be an integer greater than or equal to `1`. Follow `serpapi_pagination.next` for the next page of results.",
       "group": "pagination"
     }
@@ -60,20 +64,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Amazon Pharmacy results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -82,6 +92,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

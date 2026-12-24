@@ -129,6 +129,7 @@
         "xh.airbnb.com",
         "zu.airbnb.com"
       ],
+      "default": "airbnb.com",
       "description": "Parameter defines the Airbnb domain to use. The domain sets the language, the region, and the default currency of the results (e.g., `airbnb.co.uk` for English (United Kingdom) in GBP, or `fr.airbnb.ca` for French (Canada) in CAD). It defaults to `airbnb.com`. Head to the Airbnb domains page for a full list of supported Airbnb domains.",
       "group": "localization"
     },
@@ -209,11 +210,11 @@
       "group": "localization"
     },
     "check_in_date": {
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-10`). It must be used together with check\\_out\\_date. When dates aren't set, Airbnb suggests dates for each place (usually a 5-night stay), and returns prices for these dates. They are available in `check_in_date` and `check_out_date` of each result.",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-24`). It must be used together with check\\_out\\_date. When dates aren't set, Airbnb suggests dates for each place and returns prices for these dates. They are available in `check_in_date` and `check_out_date` of each result. The suggested length of stay varies (e.g., 1, 2, or 5 nights).",
       "group": "dates_and_guests"
     },
     "check_out_date": {
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-14`). It must be used together with check\\_in\\_date, and be later than it.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-28`). It must be used together with check\\_in\\_date, and be later than it.",
       "group": "dates_and_guests"
     },
     "adults": {
@@ -247,12 +248,12 @@
     },
     "min_price": {
       "type": "number",
-      "description": "Parameter defines the minimum trip price, including all fees, like Airbnb's price range filter (e.g., `500`). It's in the currency of the results. When dates aren't set, it applies to a 5-night stay.",
+      "description": "Parameter defines the minimum trip price, including all fees, like Airbnb's price range filter (e.g., `500`). It's in the currency of the results. When dates aren't set, it applies to the stay Airbnb suggests for each place.",
       "group": "advanced_filters"
     },
     "max_price": {
       "type": "number",
-      "description": "Parameter defines the maximum trip price, including all fees, like Airbnb's price range filter (e.g., `2000`). It's in the currency of the results. When dates aren't set, it applies to a 5-night stay.",
+      "description": "Parameter defines the maximum trip price, including all fees, like Airbnb's price range filter (e.g., `2000`). It's in the currency of the results. When dates aren't set, it applies to the stay Airbnb suggests for each place.",
       "group": "advanced_filters"
     },
     "bedrooms": {
@@ -288,26 +289,31 @@
     },
     "instant_book": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show places that can be booked without waiting for the host's approval. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "self_check_in": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show places with self check-in. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "guest_favorite": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show Guest favorites, the most loved homes on Airbnb according to guests. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "luxe": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show Airbnb Luxe places, luxury homes with elevated design. It can be set to `true` or `false` (default).",
       "group": "booking_options"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Airbnb returns up to 18 results per page, and up to 15 pages.",
       "group": "pagination"
     }
@@ -320,15 +326,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Airbnb results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -337,6 +348,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

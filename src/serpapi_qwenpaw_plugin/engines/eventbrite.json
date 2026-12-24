@@ -12,6 +12,7 @@
     },
     "online": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to search for Eventbrite's online events instead of the events in a location. It can be set to `true` or `false` (default). online and location parameters can't be used together.",
       "group": "geographic_location"
     },
@@ -30,11 +31,11 @@
       "group": "dates"
     },
     "start_date": {
-      "description": "Parameter defines the first day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-10`). It can't be in the past. It must be used together with end\\_date, and can't be used with date.",
+      "description": "Parameter defines the first day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-24`). It can't be in the past. It must be used together with end\\_date, and can't be used with date.",
       "group": "dates"
     },
     "end_date": {
-      "description": "Parameter defines the last day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-12`). It can't be earlier than start\\_date, and can be the same day to search for the events of a single day. It must be used together with start\\_date, and can't be used with date.",
+      "description": "Parameter defines the last day of the date range to search for events in. The format is **YYYY-MM-DD** (e.g., `2027-01-26`). It can't be earlier than start\\_date, and can be the same day to search for the events of a single day. It must be used together with start\\_date, and can't be used with date.",
       "group": "dates"
     },
     "category": {
@@ -111,6 +112,7 @@
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Eventbrite returns up to 20 events per page, and up to 50 pages (about 1,000 events) per search. A higher page returns an error. To get more events, split the search with narrower dates, category, or event\\_type.",
       "group": "pagination"
     }
@@ -123,15 +125,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Eventbrite results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -140,6 +147,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

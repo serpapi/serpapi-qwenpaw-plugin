@@ -14,6 +14,7 @@
     "offer_view": {
       "required": false,
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter for fetching the offer view of a product\\_id search in a single search. It can be set to `1` or `true`. By default, a product\\_id search returns the product page without `rating`, `reviews`, `ratings`, `user_reviews`, `top_insights` and `variants`. Ignored for page\\_token searches, which always return the offer view.",
       "group": "advanced_parameters"
     },
@@ -95,6 +96,7 @@
         "vg",
         "wf"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Google Product search. It's a two-letter country code. (e.g., `us` for the United States, `uk` for United Kingdom, or `fr` for France). Defaults to `us`. Head to the Google Shopping countries for a full list of supported countries.",
       "group": "localization"
     },
@@ -746,6 +748,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Product search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French). Defaults to `en`. Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     }
@@ -758,15 +761,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Product results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -775,6 +783,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

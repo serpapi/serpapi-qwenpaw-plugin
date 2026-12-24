@@ -13,6 +13,7 @@
         "walmart.com.mx",
         "walmart.ca"
       ],
+      "default": "walmart.com",
       "description": "Parameter defines the Walmart domain to use. It defaults to `walmart.com`. Head to the Walmart Stores for a full list of supported stores per domain.",
       "group": "localization"
     },
@@ -25,16 +26,18 @@
         "best_match",
         "rating_high"
       ],
-      "description": "Parameter defines sorting. (e.g. `price_low`, `price_high`, `best_seller`, `best_match`, `rating_high`, `new`). **Note:** `best_seller`, `rating_high`, and `new` are not supported for `walmart.com.mx`. On `walmart.ca`, Walmart sometimes answers `price_low` with a different set of results, which can leave out the cheapest products or show a product out of price order.",
+      "description": "Parameter defines sorting. (e.g. `price_low`, `price_high`, `best_seller`, `best_match`, `rating_high`, `new`). `best_seller`, `rating_high`, and `new` are not supported for `walmart.com.mx`. On `walmart.ca`, Walmart sometimes answers `price_low` with a different set of results, which can leave out the cheapest products or show a product out of price order.",
       "group": "advanced_walmart_parameters"
     },
     "soft_sort": {
       "type": "checkbox",
-      "description": "Parameter enables sort by relevance. Walmart is by default showing results sorted by relevance and using the `sort` option. Set to `false` to disable sort by Relevance. **Note:** not supported for `walmart.com.mx`.",
+      "default": "true",
+      "description": "Parameter enables sort by relevance. Walmart is by default showing results sorted by relevance and using the `sort` option. Set to `false` to disable sort by Relevance. Not supported for `walmart.com.mx`.",
       "group": "advanced_walmart_parameters"
     },
     "cat_id": {
-      "description": "Category on Walmart Search. (e.g. `0` (default) is all departments, `976759_976787` is 'Cookies', etc.). Either a `query` or a `cat_id` parameter is required. **Note:** not supported for `walmart.com.mx`.",
+      "default": "0",
+      "description": "Category on Walmart Search. (e.g. `0` (default) is all departments, `976759_976787` is 'Cookies', etc.). Either a `query` or a `cat_id` parameter is required. Not supported for `walmart.com.mx`.",
       "group": "advanced_filters"
     },
     "facet": {
@@ -57,16 +60,19 @@
     },
     "spelling": {
       "type": "checkbox",
+      "default": "true",
       "description": "Activate spelling fix. `true` (default) includes spelling fix, `false` searches without spelling fix.",
       "group": "advanced_filters"
     },
     "nd_en": {
       "type": "checkbox",
-      "description": "Show results with NextDay delivery only. Set to `true` to enable or `false` (default) to disable. **Note:** not supported for `walmart.com.mx`.",
+      "default": "false",
+      "description": "Show results with NextDay delivery only. Set to `true` to enable or `false` (default) to disable. Not supported for `walmart.com.mx`.",
       "group": "advanced_filters"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get the items on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Maximum page value is `100` (`25` for `walmart.ca`).",
       "group": "pagination"
     }
@@ -84,20 +90,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Walmart results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -106,6 +118,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",
@@ -119,6 +132,7 @@
     },
     "include_filters": {
       "type": "checkbox",
+      "default": "false",
       "description": "Include `filters` to the JSON response. Set to `true` to enable or `false` to disable (default).",
       "group": "serpapi_parameters"
     }

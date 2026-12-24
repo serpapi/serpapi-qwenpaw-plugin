@@ -229,6 +229,7 @@ ENGINE_INPUT_RULES = {
     "google_maps": EngineInputRules(required=_maps_fields),
     "google_images": EngineInputRules(alternatives={"q": _related_image_search}),
     "bing_maps": EngineInputRules(alternatives={"q": ("place_id",)}),
+    "bing_reverse_image": EngineInputRules(alternatives={"image_url": ("image_id",)}),
     "amazon": EngineInputRules(required=("k",), alternatives={"k": ("node",)}),
     "ebay": EngineInputRules(alternatives={"_nkw": ("category_id",)}),
     "walmart": EngineInputRules(alternatives={"query": ("cat_id",)}),
@@ -321,13 +322,16 @@ def get_search_input_spec(params: Params) -> SearchInputSpec | None:
     if callable(required):
         required = required(params)
     if required is None:
+        # A catalog default cancels only the catalog's own required flag, never a rule.
         required = tuple(
-            name for name, value in metadata.items() if value.get("required") is True
+            name
+            for name, value in metadata.items()
+            if value.get("required") is True and "default" not in value
         )
     fields = {}
     for name in required:
         value = {**metadata.get(name, {}), **rules.fields.get(name, {})}
-        if name in CONTROL_FIELDS or name in rules.defaulted or "default" in value:
+        if name in CONTROL_FIELDS or name in rules.defaulted:
             continue
         fields[name] = _form_field(name, value)
     return SearchInputSpec(engine, fields, rules)

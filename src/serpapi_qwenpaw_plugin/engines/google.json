@@ -27,7 +27,7 @@
     },
     "radius": {
       "type": "number",
-      "description": "Parameter defines the distance (in meters) within which to bias the search results. Results inside of this region will be ranked higher than results outside of it. However, prominent results from outside of the search radius may still be included. Value range per device: - Desktop: `1..199` - Tablet: `1..1000` - Mobile: `1..1000` Parameter can be used alongside location or lat/lon parameters. When parameter is paired with location, its center point coordinates are used for the search.",
+      "description": "Parameter defines the distance (in meters) within which to bias the search results. Results inside of this region will be ranked higher than results outside of it. However, prominent results from outside of the search radius may still be included. It ranges from `1` to `199` when device is `desktop`, and from `1` to `1000` when it's `tablet` or `mobile`. Parameter can be used alongside location or lat/lon parameters. When parameter is paired with location, its center point coordinates are used for the search.",
       "group": "geographic_location"
     },
     "ludocid": {
@@ -43,7 +43,7 @@
       "group": "advanced_google_parameters"
     },
     "si": {
-      "description": "Parameter defines the cached search parameters of the Google Search you want to scrape. Searches with si parameter will return results for the originally encrypted search parameters. For some searches, si may override all other parameters except startsi can be used to scrape Google Knowledge Graph Tabs.",
+      "description": "Parameter defines the cached search parameters of the Google Search you want to scrape. Searches with si parameter will return results for the originally encrypted search parameters. For some searches, si may override all other parameters except start parameter. si can be used to scrape Google Knowledge Graph Tabs.",
       "group": "advanced_google_parameters"
     },
     "ibp": {
@@ -60,7 +60,7 @@
         "light",
         "dark"
       ],
-      "description": "Parameter forces the selected color scheme to be used on the results page. If the parameter is not set, a random color scheme will be returned. Options: `light` - Light `dark` - Dark",
+      "description": "Parameter forces the selected color scheme to be used on the results page. If the parameter is not set, a random color scheme will be returned. Available options: `light` - Light `dark` - Dark",
       "group": "advanced_google_parameters"
     },
     "google_domain": {
@@ -252,6 +252,7 @@
         "google.co.zm",
         "google.co.zw"
       ],
+      "default": "google.com",
       "description": "Parameter defines the Google domain to use. It defaults to `google.com`. Head to the Google domains page for a full list of supported Google domains.",
       "group": "localization"
     },
@@ -1224,11 +1225,13 @@
     },
     "nfpr": {
       "type": "checkbox",
+      "default": "0",
       "description": "Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to `1` to exclude these results, or `0` to include them (default). Note that this parameter may not prevent Google from returning results for an auto-corrected query if no other results are available.",
       "group": "advanced_filters"
     },
     "filter": {
       "type": "checkbox",
+      "default": "1",
       "description": "Parameter defines if the filters for 'Similar Results' and 'Omitted Results' are on or off. It can be set to `1` (default) to enable these filters, or `0` to disable these filters.",
       "group": "advanced_filters"
     },
@@ -1269,14 +1272,15 @@
     },
     "start": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., `0` (default) is the first page of results, `10` is the 2nd page of results, `20` is the 3rd page of results, etc.).",
       "group": "pagination"
     }
   },
   "common_params": {
     "engine": {
-      "required": false,
-      "description": "Set parameter to `google` (default) to use the Google API engine.",
+      "required": true,
+      "description": "Set parameter to `google` to use the Google API engine.",
       "group": "serpapi_parameters"
     },
     "device": {
@@ -1286,20 +1290,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -1308,6 +1318,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

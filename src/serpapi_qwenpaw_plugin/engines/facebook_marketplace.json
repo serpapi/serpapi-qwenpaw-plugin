@@ -22,6 +22,7 @@
     },
     "radius": {
       "type": "number",
+      "default": "65",
       "description": "Parameter defines the radius of the area to search in, in kilometers (e.g., `16` for 10 miles). It defaults to `65` (40 miles), like on Facebook Marketplace.",
       "group": "geographic_location"
     },
@@ -97,7 +98,8 @@
         "available",
         "sold"
       ],
-      "description": "Parameter defines whether to show the items available (default), or the ones already sold. Available options: `available` - Available `sold` - Sold",
+      "default": "available",
+      "description": "Parameter defines whether to show the items available (default), or the ones already sold. Available options: `available` - Available (default) `sold` - Sold",
       "group": "advanced_filters"
     },
     "sort_by": {
@@ -109,7 +111,8 @@
         "price_ascend",
         "price_descend"
       ],
-      "description": "Parameter defines the order of the results. It defaults to `best_match`. Available options: `best_match` - Suggested `distance_ascend` - Distance: Nearest first `creation_time_descend` - Date listed: Newest first `price_ascend` - Price: Lowest first `price_descend` - Price: Highest first",
+      "default": "best_match",
+      "description": "Parameter defines the order of the results. It defaults to `best_match`. Available options: `best_match` - Suggested (default) `distance_ascend` - Distance: Nearest first `creation_time_descend` - Date listed: Newest first `price_ascend` - Price: Lowest first `price_descend` - Price: Highest first",
       "group": "sorting"
     },
     "next_page_token": {
@@ -125,15 +128,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Facebook Marketplace results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -142,6 +150,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

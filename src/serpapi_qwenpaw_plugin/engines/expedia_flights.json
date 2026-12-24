@@ -50,6 +50,7 @@
         "expedia.co.uk",
         "expedia.com.vn"
       ],
+      "default": "expedia.com",
       "description": "Parameter defines the Expedia domain to use. The domain sets the language and the currency of the results (e.g., `expedia.co.uk` for English (United Kingdom) in GBP, or `expedia.fr` for French (France) in EUR). It defaults to `expedia.com`. Head to the Expedia domains page for a full list of supported Expedia domains.",
       "group": "localization"
     },
@@ -58,23 +59,24 @@
       "options": [
         [
           "1",
-          "Round trip (default)"
+          "Round trip"
         ],
         [
           "2",
           "One way"
         ]
       ],
+      "default": "1",
       "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way When `1` (Round trip) is set, the results are the departing flights, each with a `departure_token` to get its return flights.",
       "group": "advanced_parameters"
     },
     "outbound_date": {
       "required": true,
-      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2027-01-10`).",
+      "description": "Parameter defines the outbound date. The format is **YYYY-MM-DD** (e.g., `2027-01-24`).",
       "group": "advanced_parameters"
     },
     "return_date": {
-      "description": "Parameter defines the return date. The format is **YYYY-MM-DD** (e.g., `2027-01-17`). It is required if type is `1` (Round trip), and must be left out if it is `2` (One way).",
+      "description": "Parameter defines the return date. The format is **YYYY-MM-DD** (e.g., `2027-01-31`). It is required if type is `1` (Round trip), and must be left out if it is `2` (One way).",
       "group": "advanced_parameters"
     },
     "travel_class": {
@@ -82,7 +84,7 @@
       "options": [
         [
           1,
-          "Economy (default)"
+          "Economy"
         ],
         [
           2,
@@ -97,11 +99,13 @@
           "First"
         ]
       ],
+      "default": "1",
       "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First",
       "group": "advanced_parameters"
     },
     "adults": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the number of adults. It defaults to `1`. Expedia searches flights for up to 9 passengers, children and infants included.",
       "group": "number_of_passengers"
     },
@@ -124,7 +128,7 @@
       "options": [
         [
           "1",
-          "Recommended (default)"
+          "Recommended"
         ],
         [
           "2",
@@ -159,6 +163,7 @@
           "Longest duration"
         ]
       ],
+      "default": "1",
       "description": "Parameter defines the sorting of the results. Available options: `1` - Recommended (default) `2` - Price: low to high `3` - Earliest departure `4` - Earliest arrival `5` - Shortest duration `6` - Price: high to low `7` - Latest departure `8` - Latest arrival `9` - Longest duration",
       "group": "sorting"
     },
@@ -167,7 +172,7 @@
       "options": [
         [
           0,
-          "Any number of stops (default)"
+          "Any number of stops"
         ],
         [
           1,
@@ -182,6 +187,7 @@
           "2 stops or fewer"
         ]
       ],
+      "default": "0",
       "description": "Parameter defines the number of stops of the flights. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer `3` - 2 stops or fewer",
       "group": "advanced_filters"
     },
@@ -199,6 +205,7 @@
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, with up to 25 flights, and `2` is the 2nd and last page, with all the other flights).",
       "group": "pagination"
     }
@@ -211,15 +218,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Expedia Flights results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -228,6 +240,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

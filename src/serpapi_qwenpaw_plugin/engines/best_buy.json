@@ -12,6 +12,7 @@
         "us",
         "ca"
       ],
+      "default": "us",
       "description": "Parameter defines the Best Buy website to search on. It can be set to `us` (default) for Best Buy United States or `ca` for Best Buy Canada. Prices are in the currency of the country.",
       "group": "localization"
     },
@@ -21,6 +22,7 @@
         "en",
         "fr"
       ],
+      "default": "en",
       "description": "Parameter defines the language of Best Buy Canada's results, with country set to `ca`. It can be set to `en` (default) for English or `fr` for French. Filter IDs of the results are in this language.",
       "group": "localization"
     },
@@ -43,7 +45,8 @@
         "rating_high",
         "newest"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `best_match`. Available options: `best_match` - Best match `best_seller` - Best selling `best_discount` - Best discount `price_low` - Price low to high `price_high` - Price high to low `rating_high` - Customer rating `newest` - New arrivals With country set to `ca`, only `best_match`, `price_low`, `price_high`, `rating_high` are available.",
+      "default": "best_match",
+      "description": "Parameter defines the sorting of the results. It defaults to `best_match`. Available options: `best_match` - Best match (default) `best_seller` - Best selling `best_discount` - Best discount `price_low` - Price low to high `price_high` - Price high to low `rating_high` - Customer rating `newest` - New arrivals With country set to `ca`, only `best_match`, `price_low`, `price_high`, `rating_high` are available.",
       "group": "advanced_filters"
     },
     "facet": {
@@ -56,6 +59,7 @@
     },
     "auto_category": {
       "type": "checkbox",
+      "default": "true",
       "description": "Parameter defines whether Best Buy can limit the search to a category automatically (e.g., Laptops for `laptop`). It can be set to `true` (default) or `false` to search in all categories, like Best Buy's Search all categories link. It's only available for Best Buy United States.",
       "group": "advanced_filters"
     },
@@ -76,6 +80,7 @@
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Best Buy returns up to 2,400 results per search (2,000 for Best Buy Canada), and up to 100 pages.",
       "group": "pagination"
     }
@@ -88,15 +93,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Best Buy results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -105,6 +115,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

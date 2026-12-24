@@ -3,7 +3,7 @@
   "params": {
     "place_id": {
       "required": true,
-      "description": "Parameter defines the Tripadvisor place ID. To extract the ID of a place, you can use our Tripadvisor Search API. NOTE: Tripadvisor has discontinued support for Vacation Rentals. As a result, requesting details for a Vacation Rental `place_id` may return incomplete data or no data at all.",
+      "description": "Parameter defines the Tripadvisor place ID. To extract the ID of a place, you can use our Tripadvisor Search API. Tripadvisor has discontinued support for Vacation Rentals. As a result, requesting details for a Vacation Rental `place_id` may return incomplete data or no data at all.",
       "group": "search_query"
     },
     "tripadvisor_domain": {
@@ -59,6 +59,7 @@
         "www.tripadvisor.com.ve",
         "www.tripadvisor.com.vn"
       ],
+      "default": "www.tripadvisor.com",
       "description": "Parameter defines the Tripadvisor domain to use. It defaults to `www.tripadvisor.com`. Head to the Tripadvisor domains page for a full list of supported Tripadvisor domains.",
       "group": "localization"
     },
@@ -102,7 +103,8 @@
         "most_recent",
         "detailed_review"
       ],
-      "description": "Parameter defines the sorting order of the results. Available options: `most_recent` - Most Recent (Default) `detailed_review` - Detailed Reviews",
+      "default": "most_recent",
+      "description": "Parameter defines the sorting order of the results. Available options: `most_recent` - Most Recent (default) `detailed_review` - Detailed Reviews",
       "group": "advanced_parameters"
     },
     "rating": {
@@ -125,10 +127,12 @@
       "group": "advanced_filters"
     },
     "offset": {
+      "default": "0",
       "description": "Parameter defines the result offset. It skips the given number of reviews. It's used for pagination. (e.g., `0` (default) is the first page of results, `10` is the 2nd page of results, `20` is the 3rd page of results, etc.).",
       "group": "pagination"
     },
     "limit": {
+      "default": "10",
       "description": "Parameter defines the maximum number of reviews to return. The maximum value is 20. (e.g., `10` (default) returns 10 results, `20` returns 20 results, etc.).",
       "group": "pagination"
     }
@@ -141,15 +145,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Tripadvisor Reviews results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -158,6 +167,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

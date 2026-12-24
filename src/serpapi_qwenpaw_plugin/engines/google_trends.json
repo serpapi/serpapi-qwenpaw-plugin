@@ -654,11 +654,12 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Trends search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French), optionally followed by a two-letter or three-digit region code (e.g., `en-gb` for British English, or `es-419` for Latin American Spanish). Head to the Google languages page for a full list of supported Google languages.",
       "group": "geographic_location"
     },
     "geo": {
-      "description": "Parameter defines the location from where you want the search to originate. It defaults to `Worldwide` (activated when the value of geo parameter is not set or empty). Head to the Google Trends Locations for a full list of supported Google Trends locations. You can also set a different location for each query by separating values with a comma (`,`), following the order of the queries in q. Example for a single location (applied to every query): `US` Example for a location per query (separated by comma `,`): `US,GB` for q: `coffee,tea` (`coffee` in the United States, `tea` in the United Kingdom). Multiple locations are only supported with data\\_type `TIMESERIES`, the number of locations must match the number of queries, and empty (`Worldwide`) values are not allowed within the list.",
+      "description": "Parameter defines the location of the searches you want to measure. It defaults to `Worldwide` (activated when the value of geo parameter is not set or empty). Head to the Google Trends Locations for a full list of supported Google Trends locations. You can also set a different location for each query by separating values with a comma (`,`), following the order of the queries in q. Example for a single location (applied to every query): `US` Example for a location per query (separated by comma `,`): `US,GB` for q: `coffee,tea` (`coffee` in the United States, `tea` in the United Kingdom). A broader location has more searches to measure, which helps when a search has a low search volume. You may visit the documentation to get more information. Multiple locations are only supported with data\\_type `TIMESERIES`, the number of locations must match the number of queries, and empty (`Worldwide`) values are not allowed within the list.",
       "group": "geographic_location"
     },
     "region": {
@@ -681,11 +682,13 @@
         "RELATED_TOPICS",
         "RELATED_QUERIES"
       ],
+      "default": "TIMESERIES",
       "description": "Parameter defines the type of search you want to do. Available options: `TIMESERIES` - Interest over time (default) - Accepts both single and multiple queries per search. `GEO_MAP` - Compared breakdown by region - Accepts only multiple queries per search. `GEO_MAP_0` - Interest by region - Accepts only single query per search. `RELATED_TOPICS` - Related topics - Accepts only single query per search. `RELATED_QUERIES` - Related queries - Accepts only single query per search.",
       "group": "search_type"
     },
     "tz": {
       "type": "number",
+      "default": "420",
       "description": "Parameter is used to define a time zone offset. The default value is set to `420` (Pacific Day Time(PDT): -07:00). Value is shown in minutes and can span from `-1439` to `1439`. tz can be calculated using the time difference between UTC +0 and desired timezone. Examples: `420` - PDT `600` - Pacific/Tahiti `-540` - Asia/Tokyo `-480` - Canada/Pacific. To make sure the value is correct, please refer to the time zone database and your programming language UTC offset calculation. You may visit the documentation to get more information.",
       "group": "advanced_google_trends_parameters"
     },
@@ -5225,6 +5228,7 @@
           "Drawing & Coloring"
         ]
       ],
+      "default": "0",
       "description": "Parameter is used to define a search category. The default value is 0 (All categories). You can find or download all supported values in the Google Trends Categories list. Note that these are different from the categories supported for Google Trends Trending Now",
       "group": "advanced_google_trends_parameters"
     },
@@ -5237,21 +5241,25 @@
         "froogle",
         "youtube"
       ],
-      "description": "Parameter is used for sorting results by property. The default property is set to `Web Search` (activated when the value of gprop parameter is not set or empty). Other available options: `images` - Image Search `news` - News Search `froogle` - Google Shopping `youtube` - YouTube Search",
+      "default": "",
+      "description": "Parameter is used for sorting results by property. The default property is set to `Web Search` (activated when the value of gprop parameter is not set or empty). Available options: `\"\"` - Web Search (default) `images` - Image Search `news` - News Search `froogle` - Google Shopping `youtube` - YouTube Search",
       "group": "advanced_google_trends_parameters"
     },
     "date": {
+      "default": "today 12-m",
       "description": "Parameter is used to define a date. Available options: `now 1-H` - Past hour `now 4-H` - Past 4 hours `now 1-d` - Past day `now 7-d` - Past 7 days `today 1-m` - Past 30 days `today 3-m` - Past 90 days `today 12-m` - Past 12 months `today 5-y` - Past 5 years `all` - 2004 - present You can also pass custom values: Dates from 2004 to present: `yyyy-mm-dd yyyy-mm-dd` (e.g. `2021-10-15 2022-05-25`) Dates with hours within a week range: `yyyy-mm-ddThh yyyy-mm-ddThh` (e.g. `2022-05-19T10 2022-05-24T22`). Hours will be calculated depending on the tz (time zone) parameter. You can also set a different date range for each query by separating values with a comma (`,`), following the order of the queries in q. Example for a date range per query (separated by comma `,`): `2021-10-15 2022-05-25,2022-01-01 2022-12-31` for q: `coffee,tea`. Multiple date ranges are only supported with data\\_type `TIMESERIES`, and the number of date ranges must match the number of queries. Each range must use either the `yyyy-mm-dd yyyy-mm-dd` format or the `yyyy-mm-ddThh yyyy-mm-ddThh` format (within a week range), and all ranges must use the same format - mixing dates with and without hours is not supported. Date ranges compared with each other must cover a reasonably similar time span, since Google Trends aligns them point by point on the same granularity. Comparing ranges of very different lengths (e.g. a one month range against a one year range) is not supported and will not return comparable results.",
       "group": "advanced_google_trends_parameters"
     },
     "csv": {
       "type": "checkbox",
-      "description": "Parameter is used for retrieving the CSV results. Set the parameter to `true` to retrieve CSV results as an array.",
+      "default": "false",
+      "description": "Parameter is used for retrieving the CSV results. Set the parameter to `true` to retrieve CSV results as an array, or `false` (default) to leave them out.",
       "group": "advanced_google_trends_parameters"
     },
     "include_low_search_volume": {
       "type": "checkbox",
-      "description": "Parameter is used for including low search volume regions in the results. Set the parameter to `true` to include low search volume regions in the results. This parameter is ignored if data\\_type is not set to `GEO_MAP` or `GEO_MAP_0`.",
+      "default": "false",
+      "description": "Parameter is used for including low search volume regions in the results. Set the parameter to `true` to include low search volume regions in the results, or `false` (default) to leave them out. This parameter is ignored if data\\_type is not set to `GEO_MAP` or `GEO_MAP_0`.",
       "group": "advanced_google_trends_parameters"
     }
   },
@@ -5263,15 +5271,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Trends results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -5280,6 +5293,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

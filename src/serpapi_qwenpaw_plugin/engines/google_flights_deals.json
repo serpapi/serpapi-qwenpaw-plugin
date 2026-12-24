@@ -254,6 +254,7 @@
         "zm",
         "zw"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Google Flights Deals search. It's a two-letter country code. (e.g., `us` for the United States, `uk` for United Kingdom, or `fr` for France) Head to the Google countries page for a full list of supported Google countries.",
       "group": "localization"
     },
@@ -905,6 +906,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Flights Deals search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French), optionally followed by a two-letter or three-digit region code (e.g., `en-gb` for British English, or `es-419` for Latin American Spanish). Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     },
@@ -983,6 +985,7 @@
         "AED",
         "VND"
       ],
+      "default": "USD",
       "description": "Parameter defines the currency of the returned prices. Default to `USD`. Head to the Google Travel Currencies page for a full list of supported currency codes.",
       "group": "localization"
     },
@@ -995,13 +998,14 @@
       "options": [
         [
           "1",
-          "Round trip (default) - 1"
+          "Round trip"
         ],
         [
           "2",
-          "One way - 2"
+          "One way"
         ]
       ],
+      "default": "1",
       "description": "Parameter defines the type of the flights. Available options: `1` - Round trip (default) `2` - One way",
       "group": "advanced_google_flights_parameters"
     },
@@ -1010,30 +1014,31 @@
       "options": [
         [
           1,
-          "Economy (default) - 1"
+          "Economy"
         ],
         [
           2,
-          "Premium economy - 2"
+          "Premium economy"
         ],
         [
           3,
-          "Business - 3"
+          "Business"
         ],
         [
           4,
-          "First - 4"
+          "First"
         ]
       ],
+      "default": "1",
       "description": "Parameter defines the travel class. Available options: `1` - Economy (default) `2` - Premium economy `3` - Business `4` - First",
       "group": "advanced_google_flights_parameters"
     },
     "outbound_date": {
-      "description": "Parameter defines when you want to depart. Use a single YYYY-MM-DD date for an exact departure date, or two comma-separated dates for a flexible departure window. Examples: `2026-12-11` — depart on this exact date `2026-12-11,2027-01-09` — depart anytime within this window With a **single date**: return\\_date (single date) is required for round trip flights. With a **date range**: optionally combine with one of return\\_date (as a range), travel\\_duration, or trip\\_length to control the trip length. If none are provided, deals of any duration are returned. If omitted entirely, deals for any date are returned.",
+      "description": "Parameter defines when you want to depart. Use a single YYYY-MM-DD date for an exact departure date, or two comma-separated dates for a flexible departure window. Examples: `2026-12-25` — depart on this exact date `2026-12-25,2027-01-23` — depart anytime within this window With a single date: return\\_date (single date) is required for round trip flights. With a date range: optionally combine with one of return\\_date (as a range), travel\\_duration, or trip\\_length to control the trip length. If none are provided, deals of any duration are returned. If omitted entirely, deals for any date are returned.",
       "group": "date_parameters"
     },
     "return_date": {
-      "description": "Parameter defines when you want to return. Use a single YYYY-MM-DD date for an exact return date, or two comma-separated dates for a flexible return window. Examples: `2026-12-17` — return on this exact date (use with a single outbound\\_date) `2026-12-17,2027-01-16` — return anytime within this window (use with a range outbound\\_date) Not available for one-way flights (type = `2`). A single return\\_date must be paired with a single outbound\\_date. A range return\\_date must be paired with a range outbound\\_date. Cannot be combined with travel\\_duration or trip\\_length (use one or the other to define trip length).",
+      "description": "Parameter defines when you want to return. Use a single YYYY-MM-DD date for an exact return date, or two comma-separated dates for a flexible return window. Examples: `2026-12-31` — return on this exact date (use with a single outbound\\_date) `2026-12-31,2027-01-30` — return anytime within this window (use with a range outbound\\_date) Not available for one-way flights (type = `2`). A single return\\_date must be paired with a single outbound\\_date. A range return\\_date must be paired with a range outbound\\_date. Cannot be combined with travel\\_duration or trip\\_length (use one or the other to define trip length).",
       "group": "date_parameters"
     },
     "travel_duration": {
@@ -1041,41 +1046,46 @@
       "options": [
         [
           1,
-          "1 week (default) - 1"
+          "1 week"
         ],
         [
           2,
-          "Weekend - 2"
+          "Weekend"
         ],
         [
           3,
-          "2 weeks - 3"
+          "2 weeks"
         ]
       ],
-      "description": "Parameter defines a preset trip duration when searching with flexible dates. Available options: `1` - 1 week (default) `2` - Weekend `3` - 2 weeks Can be used alone (deals of this duration, any departure date) or with outbound\\_date as a date range (e.g., `2026-12-11,2027-01-09`) to limit the departure window. Cannot be combined with return\\_date, trip\\_length, or query. Not available for one-way flights (type = `2`).",
+      "default": "1",
+      "description": "Parameter defines a preset trip duration when searching with flexible dates. Available options: `1` - 1 week (default) `2` - Weekend `3` - 2 weeks Can be used alone (deals of this duration, any departure date) or with outbound\\_date as a date range (e.g., `2026-12-25,2027-01-23`) to limit the departure window. Cannot be combined with return\\_date, trip\\_length, or query. Not available for one-way flights (type = `2`).",
       "group": "date_parameters"
     },
     "trip_length": {
-      "description": "Parameter defines a custom trip length in days when searching with flexible dates. Provide a single number for an exact duration, or two comma-separated numbers for a min/max range. Examples: `7` — exactly 7 days `5,10` — between 5 and 10 days Can be used alone (deals of this length, any departure date) or with outbound\\_date as a date range (e.g., `2026-12-11,2027-01-09`) to limit the departure window. Cannot be combined with return\\_date, travel\\_duration, or query. Not available for one-way flights (type = `2`). Each value must be at least `1`. When two values are provided, the first (min) must be ≤ the second (max).",
+      "description": "Parameter defines a custom trip length in days when searching with flexible dates. Provide a single number for an exact duration, or two comma-separated numbers for a min/max range. Examples: `7` — exactly 7 days `5,10` — between 5 and 10 days Can be used alone (deals of this length, any departure date) or with outbound\\_date as a date range (e.g., `2026-12-25,2027-01-23`) to limit the departure window. Cannot be combined with return\\_date, travel\\_duration, or query. Not available for one-way flights (type = `2`). Each value must be at least `1`. When two values are provided, the first (min) must be ≤ the second (max).",
       "group": "date_parameters"
     },
     "adults": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the number of adults. Default to 1.",
       "group": "number_of_passengers"
     },
     "children": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the number of children. Default to 0.",
       "group": "number_of_passengers"
     },
     "infants_in_seat": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the number of infants in seat. Default to 0.",
       "group": "number_of_passengers"
     },
     "infants_on_lap": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the number of infants on lap. Default to 0.",
       "group": "number_of_passengers"
     },
@@ -1084,21 +1094,22 @@
       "options": [
         [
           0,
-          "Any number of stops (default) - 0"
+          "Any number of stops"
         ],
         [
           1,
-          "Nonstop only - 1"
+          "Nonstop only"
         ],
         [
           2,
-          "1 stop or fewer - 2"
+          "1 stop or fewer"
         ],
         [
           3,
-          "2 stops or fewer - 3"
+          "2 stops or fewer"
         ]
       ],
+      "default": "0",
       "description": "Parameter defines the number of stops during the flight. Available options: `0` - Any number of stops (default) `1` - Nonstop only `2` - 1 stop or fewer `3` - 2 stops or fewer",
       "group": "advanced_filters"
     },
@@ -1129,15 +1140,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Flights Deals results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -1146,6 +1162,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

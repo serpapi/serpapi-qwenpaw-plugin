@@ -3,76 +3,8 @@
   "params": {
     "q": {
       "required": true,
-      "description": "Parameter defines the query you want to search.",
+      "description": "Parameter defines the search query, up to `2048` bytes. It supports query operators such as `site:`, `OR`, and quoted phrases.",
       "group": "search_query"
-    },
-    "num": {
-      "type": "number",
-      "description": "Parameter defines the number of results to return. (default: `10`).",
-      "group": "pagination"
-    },
-    "start": {
-      "type": "number",
-      "description": "Parameter defines the result offset for pagination. (e.g., `0` (default) is the first page, `10` is the second page, etc.).",
-      "group": "pagination"
-    },
-    "safe": {
-      "type": "select",
-      "options": [
-        "active",
-        "off"
-      ],
-      "description": "Parameter defines the level of filtering for adult content. It can be set to `active` (default) or `off`.",
-      "group": "filters"
-    },
-    "mode": {
-      "type": "select",
-      "options": [
-        "deep"
-      ],
-      "description": "Parameter defines the search mode. Set to `deep` for expanded recall via parallel sub-query fan-out. Returns more diverse results by decomposing the query into multiple aspects.",
-      "group": "filters"
-    },
-    "type": {
-      "type": "select",
-      "options": [
-        "web",
-        "place",
-        "product",
-        "video",
-        "publication"
-      ],
-      "description": "Parameter defines the result type. It can be set to `web` (default) to return organic results; typed results may also appear when typed mixing is enabled. Use `place`, `product`, `video`, or `publication` to request one typed corpus directly.",
-      "group": "filters"
-    },
-    "ll": {
-      "description": "Parameter defines the anchor point for place results. It accepts `@lat,lng`, `@lat,lng,14z`, `@lat,lng,250m`, or `lat,lng`, and is only supported with `type=place`.",
-      "group": "filters"
-    },
-    "radius": {
-      "type": "number",
-      "description": "Parameter defines the place search radius in kilometers. It must be greater than `0` and less than or equal to `20000`, and requires `ll`.",
-      "group": "filters"
-    },
-    "product_source": {
-      "type": "select",
-      "options": [
-        "google",
-        "amazon",
-        "walmart",
-        "ebay",
-        "home_depot"
-      ],
-      "description": "Parameter restricts product results to one source. It is only supported with `type=product`.",
-      "group": "filters"
-    },
-    "as_ylo": {
-      "description": "Parameter defines the inclusive lower publication year. It must be a 4-digit year and is only supported with `type=publication`.",
-      "group": "filters"
-    },
-    "as_yhi": {
-      "description": "Parameter defines the inclusive upper publication year. It must be a 4-digit year and is only supported with `type=publication`.",
-      "group": "filters"
     },
     "gl": {
       "type": "select",
@@ -322,7 +254,7 @@
         "zm",
         "zw"
       ],
-      "description": "Parameter defines the country as a two-letter country code (e.g., `us` for the United States, `de` for Germany). Web results are ranked with a preference for the country. Product results are restricted to that market; without `gl`, products from all markets are searched.",
+      "description": "Parameter defines the country to prefer, using a two-letter country code (e.g., `de` for Germany). Pages under the country's domain may rank higher. Results from other countries are still included.",
       "group": "localization"
     },
     "hl": {
@@ -973,8 +905,65 @@
         "zh-tw",
         "zu-za"
       ],
-      "description": "Parameter defines the language as a two or three-letter language code, optionally followed by a region code (e.g., `en`, `fr`, `en-GB`). Web results are ranked with a preference for the language.",
+      "description": "Parameter defines the language to prefer, using a two- or three-letter language code (e.g., `en` for English). Region suffixes such as `-GB` are ignored. Results in other languages are still included.",
       "group": "localization"
+    },
+    "type": {
+      "type": "select",
+      "options": [
+        "web",
+        "place",
+        "product",
+        "video",
+        "publication"
+      ],
+      "default": "web",
+      "description": "Parameter defines the kind of page to search: `web` (default), `place`, `product`, `video`, or `publication`. The `site:` and `-site:` operators require `type=web`.",
+      "group": "advanced_filters"
+    },
+    "safe": {
+      "type": "select",
+      "options": [
+        "active",
+        "off"
+      ],
+      "default": "active",
+      "description": "Parameter defines whether to filter adult content. It can be set to `active` (default) to filter results, or `off` to disable filtering.",
+      "group": "advanced_filters"
+    },
+    "live": {
+      "default": "auto",
+      "description": "Parameter defines when to add live results to a web search without site or date filters. Use `auto` (default) to search live when needed, `true` to always try a live search, or `false` to use only indexed results. A duration such as `24h` triggers a live search when indexed results are too few or none of the top five is recent enough.",
+      "group": "advanced_filters"
+    },
+    "snippet_chars": {
+      "type": "number",
+      "description": "Parameter sets a specific character cap per result snippet, from `50` to `8000`. Omit it for automatic generous snippets.",
+      "group": "advanced_filters"
+    },
+    "as_of": {
+      "description": "Parameter restricts results and structured entities to pages and observations published at or before the given date or ISO 8601 timestamp (e.g., `2026-11-23` or `2026-11-23T09:00:00-05:00`).",
+      "group": "advanced_filters"
+    },
+    "num": {
+      "type": "number",
+      "default": "10",
+      "description": "Parameter defines the maximum number of results to return. It can be set from `1` to `1000` (default: `10`).",
+      "group": "pagination"
+    },
+    "start": {
+      "type": "number",
+      "default": "0",
+      "description": "Parameter defines the number of results to skip, from `0` (default) to `1000`. For example, with `num=10`, set `start=10` for the second page.",
+      "group": "pagination"
+    },
+    "as_ylo": {
+      "description": "Parameter defines the earliest publication year to include. Use a four-digit year (e.g., `2020`).",
+      "group": "legacy_parameters"
+    },
+    "as_yhi": {
+      "description": "Parameter defines the latest publication year to include. Use a four-digit year (e.g., `2024`).",
+      "group": "legacy_parameters"
     }
   },
   "common_params": {
@@ -985,15 +974,20 @@
     },
     "no_cache": {
       "type": "checkbox",
-      "description": "Parameter will force SerpApi to fetch the Search Index results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "default": "false",
+      "description": "Set `no_cache=true` to bypass cached search results. The search counts toward your usage. It still searches the index; use live to request fresh web results. Do not combine no\\_cache with async.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -1002,6 +996,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

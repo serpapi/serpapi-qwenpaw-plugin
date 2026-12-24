@@ -19,25 +19,23 @@
         "amazon.co.uk",
         "amazon.com"
       ],
+      "default": "amazon.com",
       "description": "Parameter defines the Amazon domain to use. It defaults to `amazon.com`. Amazon Fresh is available on `amazon.com`, `amazon.co.uk`, `amazon.co.jp`, `amazon.it`, and `amazon.es`.",
       "group": "localization"
     },
     "language": {
       "type": "select",
       "options": [
-        "amazon.it|it_IT",
-        "amazon.it|en_GB",
-        "amazon.co.jp|ja_JP",
-        "amazon.co.jp|en_US",
-        "amazon.co.jp|zh_CN",
-        "amazon.es|es_ES",
-        "amazon.es|pt_PT",
-        "amazon.es|en_GB",
-        "amazon.co.uk|en_GB",
-        "amazon.com|en_US",
-        "amazon.com|es_US"
+        "zh_CN",
+        "en_GB",
+        "en_US",
+        "it_IT",
+        "ja_JP",
+        "pt_PT",
+        "es_ES",
+        "es_US"
       ],
-      "description": "Parameter defines the language to use for the Amazon Fresh search. It's a locale name represented as \\_. (e.g., on amazon.com `en_US` for English, `es_US` for Spanish, or on amazon.co.jp `ja_JP` for Japanese). Head to Amazon languages for a full list of supported Amazon languages.",
+      "description": "Parameter defines the language to use for the Amazon Fresh search. It's a locale name represented as `_`. (e.g., on amazon.com `en_US` for English, `es_US` for Spanish, or on amazon.co.jp `ja_JP` for Japanese). Which languages are available depends on amazon\\_domain. Head to Amazon languages for a full list of supported Amazon languages.",
       "group": "localization"
     },
     "s": {
@@ -50,7 +48,8 @@
         "date-desc-rank",
         "exact-aware-popularity-rank"
       ],
-      "description": "Parameter is used for sorting results. It defaults to `relevanceblender` (Featured). Available options: `relevanceblender` - Featured `price-asc-rank` - Price: Low to High `price-desc-rank` - Price: High to Low `review-rank` - Avg. Customer Review `date-desc-rank` - Newest Arrivals `exact-aware-popularity-rank` - Best Sellers",
+      "default": "relevanceblender",
+      "description": "Parameter is used for sorting results. It defaults to `relevanceblender` (Featured). Available options: `relevanceblender` - Featured (default) `price-asc-rank` - Price: Low to High `price-desc-rank` - Price: High to Low `review-rank` - Avg. Customer Review `date-desc-rank` - Newest Arrivals `exact-aware-popularity-rank` - Best Sellers",
       "group": "advanced_amazon_parameters"
     },
     "node": {
@@ -63,11 +62,13 @@
     },
     "dc": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the exclusion of results from an auto-corrected query when the original query is spelled wrong. It can be set to `true` to exclude these results, or `false` to include them (default).",
       "group": "advanced_filters"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the page number. It's used for pagination. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.).",
       "group": "pagination"
     }
@@ -85,20 +86,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Amazon Fresh results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -107,6 +114,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

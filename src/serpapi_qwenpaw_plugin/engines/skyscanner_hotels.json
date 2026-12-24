@@ -3,7 +3,7 @@
   "params": {
     "entity_id": {
       "required": true,
-      "description": "Parameter defines the place to search hotels in. It's the ID of a Skyscanner place: a city, a district, an airport, a region, or a country (e.g., `27539733` for Paris, or `27544008` for London). With the ID of a hotel, the hotel comes first, followed by hotels nearby. It's the `entity_id` of Skyscanner's hotel results URLs.",
+      "description": "Parameter defines the place to search hotels in. It's the ID of a Skyscanner place: a city, a district, an airport, a region, or a country (e.g., `27539733` for Paris, or `27544008` for London). With the ID of a hotel, the hotel comes first, followed by hotels nearby. It's the `entity_id` of Skyscanner's hotel results URLs. Find place IDs with the Skyscanner Autocomplete API, with `type=hotels`.",
       "group": "search_query"
     },
     "gl": {
@@ -245,6 +245,7 @@
         "zm",
         "zw"
       ],
+      "default": "us",
       "description": "Parameter defines the Skyscanner market of the search: the country the prices and partners are for (e.g., `us` (default) for the United States, `uk` for the United Kingdom, or `de` for Germany). Skyscanner uses `uk`, not `gb`, for the United Kingdom.",
       "group": "localization"
     },
@@ -457,16 +458,17 @@
     },
     "check_in_date": {
       "required": true,
-      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-10`).",
+      "description": "Parameter defines the check-in date. The format is **YYYY-MM-DD** (e.g., `2027-01-24`).",
       "group": "dates_and_guests"
     },
     "check_out_date": {
       "required": true,
-      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-12`). It must be later than check\\_in\\_date, at most 90 nights after it, and within 2 years from now.",
+      "description": "Parameter defines the check-out date. The format is **YYYY-MM-DD** (e.g., `2027-01-26`). It must be later than check\\_in\\_date, at most 90 nights after it, and within 2 years from now.",
       "group": "dates_and_guests"
     },
     "adults": {
       "type": "number",
+      "default": "2",
       "description": "Parameter defines the number of adults, from `1` to `10`. It defaults to `2`.",
       "group": "dates_and_guests"
     },
@@ -476,6 +478,7 @@
     },
     "rooms": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the number of rooms, from `1` (default) to `5`. It can't be greater than the number of adults.",
       "group": "dates_and_guests"
     },
@@ -490,11 +493,13 @@
         "fewest_stars",
         "closest"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended `top_reviews` - Top reviews `lowest_price` - Lowest price `highest_price` - Highest price `most_stars` - Most stars `fewest_stars` - Fewest stars `closest` - Closest",
+      "default": "recommended",
+      "description": "Parameter defines the sorting of the results. It defaults to `recommended`. Available options: `recommended` - Recommended (default) `top_reviews` - Top reviews `lowest_price` - Lowest price `highest_price` - Highest price `most_stars` - Most stars `fewest_stars` - Fewest stars `closest` - Closest",
       "group": "advanced_parameters"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Parameter defines the page number of the results, with 35 hotels per page like on Skyscanner (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, etc.).",
       "group": "pagination"
     }
@@ -507,15 +512,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Skyscanner Hotels results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -524,6 +534,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

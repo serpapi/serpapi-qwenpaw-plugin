@@ -3,7 +3,7 @@
   "params": {
     "reservation_token": {
       "required": true,
-      "description": "Parameter defines the reservation token of the place. It can be found in the `serpapi_google_maps_table_reservation_link` of Google Maps API and Google Maps Place Results API results, or in the Google Maps \"Reserve a table\" URL. For example, the reservation token for the URL `https://www.google.com/maps/reserve/v/dine/c/P4ZcZa8maDw` is `P4ZcZa8maDw`.",
+      "description": "Parameter defines the reservation token of the place. It's returned as `reservation_token`, along with a ready-to-use `serpapi_google_maps_table_reservation_link`, for places with a \"Reserve a table\" button in the local results and place results of Google Maps API, the local results of Google Local API, and the local results and knowledge graph of Google Search API. It can also be found in the Google Maps \"Reserve a table\" URL. For example, the reservation token for the URL `https://www.google.com/maps/reserve/v/dine/c/P4ZcZa8maDw` is `P4ZcZa8maDw`.",
       "group": "search_query"
     },
     "hl": {
@@ -654,6 +654,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Maps Table Reservation search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French), optionally followed by a two-letter or three-digit region code (e.g., `en-gb` for British English, or `es-419` for Latin American Spanish). Defaults to `en`. Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     },
@@ -663,7 +664,7 @@
       "group": "advanced_parameters"
     },
     "date": {
-      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-17`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
+      "description": "Parameter defines the date of the reservation in the place's time zone. The format is **YYYY-MM-DD**. e.g. `2026-12-31`. It can't be more than 1 year from now. Defaults to the date suggested by Google Maps. The date used is returned in `search_information`.",
       "group": "advanced_parameters"
     },
     "time": {
@@ -679,15 +680,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Maps Table Reservation results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -696,6 +702,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

@@ -12,6 +12,7 @@
         "us",
         "ca"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Home Depot search. Only United States(`us`), and Canada(`ca`) are supported.",
       "group": "localization"
     },
@@ -24,7 +25,7 @@
         "top_rated",
         "best_match"
       ],
-      "description": "Parameter defines results sorted by different options in Home Depot US. It can be set to: `top_sellers`: Top Sellers, `price_low_to_high`: Price Low to High, `price_high_to_low`: Price High to Low, `top_rated`: Top Rated, `best_match`: Best Match",
+      "description": "Parameter defines results sorted by different options in Home Depot US. Available options: `top_sellers` - Top Sellers `price_low_to_high` - Price Low to High `price_high_to_low` - Price High to Low `top_rated` - Top Rated `best_match` - Best Match",
       "group": "advanced_home_depot_parameters"
     },
     "hd_filter_tokens": {
@@ -32,14 +33,17 @@
       "group": "advanced_home_depot_parameters"
     },
     "delivery_zip": {
+      "default": "04401",
       "description": "ZIP Postal code. To filter the shipping products by a selected area.",
       "group": "advanced_home_depot_parameters"
     },
     "store_id": {
+      "default": "2414",
       "description": "Store ID to filter the products by the specific store only. See all Home Depot stores",
       "group": "advanced_home_depot_parameters"
     },
     "store": {
+      "default": "7140",
       "description": "Store ID to filter the products by the specific store only in Home Depot Canada. The default store is Gatineau (`7140`). See all Home Depot Canada stores",
       "group": "advanced_home_depot_parameters"
     },
@@ -51,7 +55,8 @@
         "reviewAvgRating",
         "relevance"
       ],
-      "description": "Parameter defines results sorted by different options in Home Depot Canada. It can be set to: `price-asc`: Price Low to High, `price-desc`: Price High to Low, `reviewAvgRating`: Top Rated, `relevance`: Recommended (Default)",
+      "default": "relevance",
+      "description": "Parameter defines results sorted by different options in Home Depot Canada. Available options: `price-asc` - Price Low to High `price-desc` - Price High to Low `reviewAvgRating` - Top Rated `relevance` - Recommended (default)",
       "group": "advanced_home_depot_parameters"
     },
     "filter": {
@@ -78,15 +83,18 @@
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get the items on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). This parameter is common for both US and CA searches.",
       "group": "pagination"
     },
     "ps": {
       "type": "number",
+      "default": "24",
       "description": "Determines the number of items per page. There are scenarios where The Home Depot overrides the ps value. By default, The Home Depot returns `24` (maximum allowed value) results.",
       "group": "pagination"
     },
     "pagesize": {
+      "default": "40",
       "description": "Determines the number of items per page in the Home Depot Canada. By default, the Home Depot Canada returns `40` (maximum allowed value) results.",
       "group": "pagination"
     }
@@ -99,15 +107,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the The Home Depot results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -116,6 +129,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

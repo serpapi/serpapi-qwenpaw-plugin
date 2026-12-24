@@ -261,6 +261,7 @@
         "ZW",
         "AX"
       ],
+      "default": "ALL",
       "description": "Parameter defines the country where the ads were shown. It's a two-letter country code (e.g., `US` for the United States, or `DE` for Germany), or `ALL` (default) for all countries. Head to the Meta Ad Library countries page for a full list of supported countries.",
       "group": "localization"
     },
@@ -270,6 +271,7 @@
         "keyword_unordered",
         "keyword_exact_phrase"
       ],
+      "default": "keyword_unordered",
       "description": "Parameter defines the type of keyword search. It can be set to `keyword_unordered` (default) to search for the words of the query in any order, or `keyword_exact_phrase` to search for the query as an exact phrase.",
       "group": "advanced_filters"
     },
@@ -282,7 +284,8 @@
         "employment_ads",
         "financial_products_and_services_ads"
       ],
-      "description": "Parameter defines the category of the ads. It defaults to `all`. Available options: `all` - All ads `political_and_issue_ads` - Issues, elections or politics `housing_ads` - Housing `employment_ads` - Employment `financial_products_and_services_ads` - Financial products and services The Ad Library doesn't offer `political_and_issue_ads` in the countries of the European Union, where it returns no ads. Their ads about social issues, elections or politics are in the results of `all`.",
+      "default": "all",
+      "description": "Parameter defines the category of the ads. It defaults to `all`. Available options: `all` - All ads (default) `political_and_issue_ads` - Issues, elections or politics `housing_ads` - Housing `employment_ads` - Employment `financial_products_and_services_ads` - Financial products and services The Ad Library doesn't offer `political_and_issue_ads` in the countries of the European Union, where it returns no ads. Their ads about social issues, elections or politics are in the results of `all`.",
       "group": "advanced_filters"
     },
     "active_status": {
@@ -292,7 +295,8 @@
         "inactive",
         "all"
       ],
-      "description": "Parameter defines whether the ads are still running. It defaults to `active`. Available options: `active` - Active ads `inactive` - Inactive ads `all` - Active and inactive ads",
+      "default": "active",
+      "description": "Parameter defines whether the ads are still running. It defaults to `active`. Available options: `active` - Active ads (default) `inactive` - Inactive ads `all` - Active and inactive ads",
       "group": "advanced_filters"
     },
     "media_type": {
@@ -305,7 +309,8 @@
         "video",
         "none"
       ],
-      "description": "Parameter defines the type of media of the ads. It defaults to `all`. Available options: `all` - All media types `image` - Images `meme` - Memes `image_and_meme` - Images and memes `video` - Videos `none` - No image or video",
+      "default": "all",
+      "description": "Parameter defines the type of media of the ads. It defaults to `all`. Available options: `all` - All media types (default) `image` - Images `meme` - Memes `image_and_meme` - Images and memes `video` - Videos `none` - No image or video",
       "group": "advanced_filters"
     },
     "publisher_platforms": {
@@ -331,7 +336,8 @@
         "impressions_high_to_low",
         "impressions_low_to_high"
       ],
-      "description": "Parameter defines the sorting of the results. It defaults to `impressions_high_to_low`, like the Ad Library. Available options: `most_recent` - Most recent `impressions_high_to_low` - Impressions: high to low `impressions_low_to_high` - Impressions: low to high The Ad Library only offers `impressions_low_to_high` for ads about social issues, elections or politics, the only ads it shows the impressions of.",
+      "default": "impressions_high_to_low",
+      "description": "Parameter defines the sorting of the results. It defaults to `impressions_high_to_low`, like the Ad Library. Available options: `most_recent` - Most recent `impressions_high_to_low` - Impressions: high to low (default) `impressions_low_to_high` - Impressions: low to high The Ad Library only offers `impressions_low_to_high` for ads about social issues, elections or politics, the only ads it shows the impressions of.",
       "group": "advanced_filters"
     },
     "next_page_token": {
@@ -347,15 +353,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Meta Ad Library results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -364,6 +375,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

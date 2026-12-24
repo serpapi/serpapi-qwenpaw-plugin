@@ -36,6 +36,25 @@ def test_bundled_catalog_is_complete() -> None:
         assert schema["params"]
 
 
+def test_schemas_list_serpapi_defaults_but_always_require_an_engine() -> None:
+    # SerpApi's own default engine is google, but the search tool uses
+    # google_light, so every schema requires `engine` and gives it no default.
+    with_defaults = 0
+    for path in sorted(engine_catalog.ENGINES_DIR.glob("*.json")):
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        engine = schema["common_params"]["engine"]
+        assert engine.get("required") is True, path.stem
+        assert "default" not in engine, path.stem
+        assert "(default)" not in engine.get("description", ""), path.stem
+        with_defaults += any(
+            "default" in value
+            for group in ("params", "common_params")
+            for value in schema[group].values()
+        )
+
+    assert with_defaults >= build_engines.MIN_ENGINES
+
+
 def test_engines_named_in_the_search_description_exist() -> None:
     # A model copies these names, and an unknown engine costs it a failed call.
     listed = schemas.SEARCH_DESCRIPTION.split("Supported engines include (not limited to):")[1]

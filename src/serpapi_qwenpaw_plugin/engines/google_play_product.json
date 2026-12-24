@@ -254,6 +254,7 @@
         "zm",
         "zw"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Google Play search. It's a two-letter country code. (e.g., `us` (default) for the United States, `uk` for United Kingdom, or `fr` for France). You can find the full list of Google Play country availability here: Google Play Countries. Afterwards, head to the Google countries page page for a two-letter country code.",
       "group": "localization"
     },
@@ -905,6 +906,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Play search. It's a two or three-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French), optionally followed by a two-letter or three-digit region code (e.g., `en-gb` for British English, or `es-419` for Latin American Spanish). Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     },
@@ -918,7 +920,7 @@
         "audiobooks"
       ],
       "required": true,
-      "description": "Parameter defines the type of Google Play store. There are five types in total: `apps` (default), `movies`, `tv`, `books` and `audiobooks` store.",
+      "description": "Parameter defines the type of Google Play store. There are five types in total: `apps`, `movies`, `tv`, `books`, and `audiobooks` store.",
       "group": "google_play_categories"
     },
     "season_id": {
@@ -927,7 +929,8 @@
     },
     "all_reviews": {
       "type": "checkbox",
-      "description": "Parameter is used for retrieving all reviews of a product. It can be set to `true` or `false` (default).",
+      "default": "false",
+      "description": "Parameter is used for retrieving all reviews of a product. It can be set to `true` to retrieve them, or `false` (default) to retrieve the product's details.",
       "group": "reviews_parameters"
     },
     "platform": {
@@ -940,7 +943,8 @@
         "tv",
         "car"
       ],
-      "description": "Parameter is used for filtering reviews by platform. It can be set to: `phone`: Phone (default), `tablet`: Tablet, `watch`: Watch, `chromebook`: Chromebook, `tv`: TV. It should be used only when all\\_reviews parameter is set to `true`.",
+      "default": "phone",
+      "description": "Parameter is used for filtering reviews by platform. Available options: `phone` - Phone (default) `tablet` - Tablet `watch` - Watch `chromebook` - Chromebook `tv` - TV `car` - Car It should be used only when all\\_reviews parameter is set to `true`.",
       "group": "reviews_parameters"
     },
     "rating": {
@@ -967,7 +971,7 @@
           "5-star"
         ]
       ],
-      "description": "Parameter is used for filtering reviews by rating. It can be set to: `1`: 1-star, `2`: 2-star, `3`: 3-star, `4`: 4-star, `5`: 5-star. It should be used only when all\\_reviews parameter is set to `true`.",
+      "description": "Parameter is used for filtering reviews by rating. Available options: `1` - 1-star `2` - 2-star `3` - 3-star `4` - 4-star `5` - 5-star It should be used only when all\\_reviews parameter is set to `true`.",
       "group": "reviews_parameters"
     },
     "sort_by": {
@@ -986,11 +990,13 @@
           "Rating"
         ]
       ],
-      "description": "Parameter is used for sorting reviews by relevance. It can be set to: `1`: Most relevant (default), `2`: Newest, `3`: Rating. It should be used only when all\\_reviews parameter is set to `true`.",
+      "default": "1",
+      "description": "Parameter is used for sorting reviews by relevance. Available options: `1` - Most relevant (default) `2` - Newest `3` - Rating It should be used only when all\\_reviews parameter is set to `true`.",
       "group": "reviews_parameters"
     },
     "num": {
       "type": "number",
+      "default": "40",
       "description": "Parameter defines the maximum number of reviews to return. (e.g., `40` (default) returns 40 reviews, `80` returns 80 reviews, and `100` returns 100 reviews). Maximum number of reviews you can return per search is `199`. It should be used only when all\\_reviews parameter is set to `true`.",
       "group": "reviews_parameters"
     },
@@ -1007,15 +1013,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Play Product results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -1024,6 +1035,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

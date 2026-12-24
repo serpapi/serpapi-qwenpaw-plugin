@@ -41,6 +41,7 @@
     },
     "contract_to_hire": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show contract-to-hire jobs, which clients may turn into a full-time role. It can be set to `true` or `false` (default).",
       "group": "advanced_filters"
     },
@@ -71,11 +72,13 @@
         "relevance",
         "newest"
       ],
-      "description": "Parameter defines the sorting order of the results. It defaults to `relevance`. Available options: `relevance` - Relevance `newest` - Newest",
+      "default": "relevance",
+      "description": "Parameter defines the sorting order of the results. It defaults to `relevance`. Available options: `relevance` - Relevance (default) `newest` - Newest",
       "group": "sorting"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.). Upwork returns results up to an offset of 5,000: up to page 501 with 10 results per page. Upwork only returns the pages after the first one of a search query when sort\\_by is set to `newest`.",
       "group": "pagination"
     },
@@ -86,6 +89,7 @@
         "20",
         "50"
       ],
+      "default": "10",
       "description": "Parameter defines the number of results per page. It can be set to `10` (default), `20`, or `50`.",
       "group": "pagination"
     }
@@ -98,15 +102,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Upwork Jobs results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -115,6 +124,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

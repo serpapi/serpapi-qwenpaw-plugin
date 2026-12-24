@@ -64,6 +64,7 @@
         "gb",
         "us"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Brave search. It's a two-letter country code (e.g., `us` (default) for the United States, `gb` for the United Kingdom, or `fr` for France), or `all` for all regions. Head to the Brave countries page for a full list of supported countries.",
       "group": "localization"
     },
@@ -114,6 +115,7 @@
         "vi",
         "zh"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Brave search: the language of the dates and labels, and the default language of the results. It's a two-letter language code (e.g., `en` (default) for English, `es` for Spanish, or `fr` for French). Head to the Brave languages page for a full list of supported languages.",
       "group": "localization"
     },
@@ -124,7 +126,8 @@
         "moderate",
         "strict"
       ],
-      "description": "Parameter defines the level of filtering for adult content. It defaults to `moderate`, like on Brave. Available options: `off` - Off `moderate` - Moderate `strict` - Strict",
+      "default": "moderate",
+      "description": "Parameter defines the level of filtering for adult content. It defaults to `moderate`, like on Brave. Available options: `off` - Off `moderate` - Moderate (default) `strict` - Strict",
       "group": "advanced_filters"
     },
     "tf": {
@@ -133,11 +136,13 @@
     },
     "spellcheck": {
       "type": "checkbox",
+      "default": "1",
       "description": "Parameter defines whether Brave corrects the spelling of the query. It defaults to `1`, like on Brave. Available options: `0` - Autocorrection off `1` - Autocorrection on",
       "group": "advanced_filters"
     },
     "offset": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the page of results to return. (e.g., `0` (default) is the first page of results, `1` is the 2nd page of results, etc.). It can be up to `5`, the last page Brave offers. Brave returns up to 20 results per page.",
       "group": "pagination"
     }
@@ -150,15 +155,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Brave results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -167,6 +177,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

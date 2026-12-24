@@ -1,0 +1,87 @@
+{
+  "engine": "mercado_libre",
+  "params": {
+    "q": {
+      "required": true,
+      "description": "Parameter defines the query you want to search. You can use anything that you would use in a regular Mercado Libre search.",
+      "group": "search_query"
+    },
+    "mercado_libre_domain": {
+      "type": "select",
+      "default": "mercadolivre.com.br",
+      "options": [
+        "mercadolivre.com.br",
+        "mercadolibre.com.ar",
+        "mercadolibre.com.mx",
+        "mercadolibre.cl",
+        "mercadolibre.com.co",
+        "mercadolibre.com.pe",
+        "mercadolibre.com.uy"
+      ],
+      "description": "Parameter defines the Mercado Libre domain to use. It defaults to `mercadolivre.com.br`. Available options: `mercadolivre.com.br` - Brazil (Brasil) (default) `mercadolibre.com.ar` - Argentina `mercadolibre.com.mx` - Mexico (México) `mercadolibre.cl` - Chile `mercadolibre.com.co` - Colombia `mercadolibre.com.pe` - Peru (Perú) `mercadolibre.com.uy` - Uruguay",
+      "group": "localization"
+    },
+    "filters": {
+      "description": "Parameter defines the filters to apply, like a brand, a condition, or a price range. You can find their values in `filters` of the results: each option has a `value`. Separate several values with `,`. For example, `BRAND:591,ITEM_CONDITION:2230284` shows only new (`ITEM_CONDITION:2230284`) Nespresso (`BRAND:591`) products.",
+      "group": "advanced_mercado_libre_parameters"
+    },
+    "sort": {
+      "type": "select",
+      "options": [
+        "price_asc",
+        "price_desc"
+      ],
+      "description": "Parameter is used for sorting results. Available options: * `price_asc`: lowest price first * `price_desc`: highest price first",
+      "group": "advanced_mercado_libre_parameters"
+    },
+    "start": {
+      "type": "number",
+      "default": "0",
+      "description": "Parameter defines the result offset. It skips the given number of results. It's used for pagination. (e.g., `0` (default) is the first page of results, `48` is the 2nd page of results, `96` is the 3rd page of results, etc.). Mercado Libre serves up to 42 pages, so the maximum value is `2015`.",
+      "group": "pagination"
+    }
+  },
+  "common_params": {
+    "engine": {
+      "required": true,
+      "description": "Set parameter to `mercado_libre` to use the Mercado Libre API engine.",
+      "group": "serpapi_parameters"
+    },
+    "no_cache": {
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter will force SerpApi to fetch the Mercado Libre results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
+      "group": "serpapi_parameters"
+    },
+    "async": {
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
+      "group": "serpapi_parameters"
+    },
+    "zero_trace": {
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "group": "serpapi_parameters"
+    },
+    "api_key": {
+      "required": true,
+      "description": "Parameter defines the SerpApi private key to use.",
+      "group": "serpapi_parameters"
+    },
+    "output": {
+      "default": "json",
+      "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
+      "options": [
+        "json",
+        "md"
+      ],
+      "group": "serpapi_parameters"
+    },
+    "json_restrictor": {
+      "description": "Parameter defines the fields you want to include in the output, reducing payload size for faster response. See the JSON Restrictor documentation for more details.",
+      "group": "serpapi_parameters"
+    }
+  }
+}

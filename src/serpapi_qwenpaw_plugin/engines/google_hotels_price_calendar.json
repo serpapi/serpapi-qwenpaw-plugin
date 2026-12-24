@@ -8,21 +8,23 @@
     },
     "start_date": {
       "required": true,
-      "description": "Parameter defines the first date of the price calendar. Each date has the best price of a 1-night stay starting that day. The format is **YYYY-MM-DD**. e.g. `2026-12-11`",
+      "description": "Parameter defines the first date of the price calendar. Each date has the best price of a 1-night stay starting that day. The format is **YYYY-MM-DD**. e.g. `2026-12-25`",
       "group": "advanced_parameters"
     },
     "end_date": {
       "required": true,
-      "description": "Parameter defines the last date of the price calendar. It can't be more than 3 years from now. The format is **YYYY-MM-DD**. e.g. `2027-02-08`",
+      "description": "Parameter defines the last date of the price calendar. It can't be more than 3 years from now. The format is **YYYY-MM-DD**. e.g. `2027-02-22`",
       "group": "advanced_parameters"
     },
     "adults": {
       "type": "number",
+      "default": "2",
       "description": "Parameter defines the number of adults. Default to `2`.",
       "group": "advanced_parameters"
     },
     "children": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines the number of children. Default to `0`.",
       "group": "advanced_parameters"
     },
@@ -278,6 +280,7 @@
         "zm",
         "zw"
       ],
+      "default": "us",
       "description": "Parameter defines the country to use for the Google Hotels search. It's a two-letter country code. (e.g., `us` for the United States, `uk` for United Kingdom, or `fr` for France) Head to the Google countries page for a full list of supported Google countries.",
       "group": "localization"
     },
@@ -929,6 +932,7 @@
         "zh-tw",
         "zu-za"
       ],
+      "default": "en",
       "description": "Parameter defines the language to use for the Google Hotels search. It's a two-letter language code. (e.g., `en` for English, `es` for Spanish, or `fr` for French). Head to the Google languages page for a full list of supported Google languages.",
       "group": "localization"
     },
@@ -1007,6 +1011,7 @@
         "AED",
         "VND"
       ],
+      "default": "USD",
       "description": "Parameter defines the currency of the returned prices. Default to `USD`. Head to the Google Travel Currencies page for a full list of supported currency codes.",
       "group": "localization"
     }
@@ -1019,15 +1024,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Google Hotels Price Calendar results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -1036,6 +1046,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

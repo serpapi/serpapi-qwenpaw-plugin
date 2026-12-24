@@ -13,36 +13,43 @@
         "map",
         "crawl"
       ],
+      "default": "scrape",
       "description": "Parameter defines the extraction mode. It can be set to: `scrape` (default) - Extract a single page. `map` - List the website's URLs from the page links and sitemaps. `crawl` - Follow links on the same website and extract every page visited. **Crawl mode consumes one search credit per successfully extracted page.**",
       "group": "mode"
     },
     "max_pages": {
       "type": "number",
+      "default": "10",
       "description": "Used with `mode=crawl`. Parameter defines the maximum number of pages to extract, including the starting page. Default: `10`. Maximum: `100`. Each successfully extracted page consumes one search credit.",
       "group": "crawl_settings"
     },
     "max_depth": {
       "type": "number",
+      "default": "2",
       "description": "Used with `mode=crawl`. Parameter defines how many links deep the crawl follows from the starting page. `0` extracts only the starting page. Default: `2`. Maximum: `3`.",
       "group": "crawl_settings"
     },
     "include_subdomains": {
       "type": "checkbox",
+      "default": "false",
       "description": "Used with `mode=map` and `mode=crawl`. Parameter defines whether to include other subdomains of the same website, e.g. `blog.example.com` when starting from `www.example.com`. Default: `false` (same host only).",
       "group": "crawl_settings"
     },
     "include_sitemap": {
       "type": "checkbox",
+      "default": "true",
       "description": "Used with `mode=map`. Parameter defines whether to also read the website's sitemaps, from `/sitemap.xml` and `/robots.txt`. Default: `true`.",
       "group": "crawl_settings"
     },
     "prefetch_delay": {
       "type": "number",
+      "default": "0",
       "description": "Parameter defines a delay in milliseconds before the first page is fetched (0–10,000). Default: `0`. The Extract API doesn't run JavaScript, so this is not a rendering delay.",
       "group": "fetch_settings"
     },
     "timeout": {
       "type": "number",
+      "default": "30000",
       "description": "Parameter defines the HTTP request timeout in milliseconds (1,000–120,000). Default: `30,000` (30 seconds).",
       "group": "fetch_settings"
     },
@@ -56,6 +63,7 @@
     },
     "include_markdown": {
       "type": "checkbox",
+      "default": "true",
       "description": "Parameter defines whether to include the page's main content as Markdown in `markdown`. Default: `true`.",
       "group": "fetch_settings"
     }
@@ -73,20 +81,26 @@
         "tablet",
         "mobile"
       ],
+      "default": "desktop",
       "description": "Parameter defines the device to use to get the results. It can be set to `desktop` (default) to use a regular browser, `tablet` to use a tablet browser (currently using iPads), or `mobile` to use a mobile browser.",
       "group": "serpapi_parameters"
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Extract results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -95,6 +109,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",

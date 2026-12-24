@@ -16,7 +16,8 @@
         "rent",
         "sold"
       ],
-      "description": "Parameter defines the type of properties to show. It defaults to `sale`. It also determines which filters are applicable. Available options: `sale` - For sale `rent` - For rent `sold` - Sold",
+      "default": "sale",
+      "description": "Parameter defines the type of properties to show. It defaults to `sale`. It also determines which filters are applicable. Available options: `sale` - For sale (default) `rent` - For rent `sold` - Sold",
       "group": "advanced_filters"
     },
     "price": {
@@ -45,11 +46,13 @@
     },
     "has_garage": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show properties with a garage. It can be set to `true` to only show properties with a garage, or `false` (default) to show all properties.",
       "group": "advanced_filters"
     },
     "single_story": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show single-story properties. It can be set to `true` to only show single-story properties, or `false` (default) to show all properties.",
       "group": "advanced_filters"
     },
@@ -60,7 +63,8 @@
         "exclude",
         "only"
       ],
-      "description": "Parameter defines how to handle 55+ communities. It defaults to `include`. Available options: `include` - Include 55+ communities `exclude` - Exclude 55+ communities `only` - Only show 55+ communities",
+      "default": "include",
+      "description": "Parameter defines how to handle 55+ communities. It defaults to `include`. Available options: `include` - Include 55+ communities (default) `exclude` - Exclude 55+ communities `only` - Only show 55+ communities",
       "group": "advanced_filters"
     },
     "amenities": {
@@ -73,6 +77,7 @@
     },
     "price_reduction": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show properties with a price reduction. It can be set to `true` to only show properties with a price reduction, or `false` (default) to show all properties.",
       "group": "advanced_filters"
     },
@@ -103,10 +108,12 @@
       "group": "sale_and_sold_filters"
     },
     "listing_type": {
+      "default": "owner,agent,new_construction,foreclosure,auction",
       "description": "Parameter defines the complete list of listing types to show, comma-separated: only the listed types are included, and all others are excluded. It only applies when `status_type` is `sale`. When not set, it defaults to `owner,agent,new_construction,foreclosure,auction`. For example, to exclude auctions use `owner,agent,new_construction,foreclosure`; to also show foreclosed properties on top of the defaults, use `owner,agent,new_construction,foreclosure,auction,foreclosed`. Available options: `owner` - Owner posted `agent` - Agent listed `new_construction` - New construction `foreclosure` - Foreclosures `auction` - Auctions `foreclosed` - Foreclosed `pre_foreclosure` - Pre-foreclosures",
       "group": "sale_only_filters"
     },
     "listing_status": {
+      "default": "active,coming_soon,zillow_preview",
       "description": "Parameter defines the complete list of listing statuses to show, comma-separated: only the listed statuses are included, and all others are excluded. It only applies when `status_type` is `sale`. When not set, it defaults to `active,coming_soon,zillow_preview`. For example, to exclude Zillow previews use `active,coming_soon`; to also show pending listings on top of the defaults, use `active,coming_soon,zillow_preview,pending`. Available options: `active` - Active `coming_soon` - Coming soon `zillow_preview` - Zillow preview `accepting_backup_offers` - Accepting backup offers `pending` - Pending & under contract",
       "group": "sale_only_filters"
     },
@@ -121,7 +128,8 @@
         "entire_place",
         "room"
       ],
-      "description": "Parameter defines the type of rental space to show. It only applies when `status_type` is `rent`. It defaults to `entire_place`. Available options: `any` - Any `entire_place` - Entire place `room` - Room for rent",
+      "default": "entire_place",
+      "description": "Parameter defines the type of rental space to show. It only applies when `status_type` is `rent`. It defaults to `entire_place`. Available options: `any` - Any `entire_place` - Entire place (default) `room` - Room for rent",
       "group": "rent_filters"
     },
     "move_in_date": {
@@ -130,6 +138,7 @@
     },
     "hide_no_date_listings": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to hide rentals that don't specify an availability date. It can be set to `true` to hide them, or `false` (default) to show them. It's meant to be used together with `move_in_date`, and only applies when `status_type` is `rent`.",
       "group": "rent_filters"
     },
@@ -143,6 +152,7 @@
     },
     "short_term_lease": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines whether to only show rentals with a short-term lease available. It can be set to `true` to only show them, or `false` (default) to show all rentals. It only applies when `status_type` is `rent`.",
       "group": "rent_filters"
     },
@@ -162,11 +172,13 @@
         "lot",
         "priorityscore"
       ],
-      "description": "Parameter defines the sorting order of the results. It defaults to `globalrelevanceex` (Homes for You). Available options: `globalrelevanceex` - Homes for You `featured` - Verified Source `priced` - Price (high to low) `pricea` - Price (low to high) `paymentd` - Payment (high to low) `paymenta` - Payment (low to high) `days` - Newest `beds` - Bedrooms `baths` - Bathrooms `size` - Square Feet `lot` - Lot Size `priorityscore` - Recommended `featured` (Verified Source) and `priorityscore` (Recommended) are only available when `status_type` is `rent`. When `status_type` is `rent`, use `paymenta` or `paymentd` instead of `pricea` or `priced`.",
+      "default": "globalrelevanceex",
+      "description": "Parameter defines the sorting order of the results. It defaults to `globalrelevanceex` (Homes for You). Available options: `globalrelevanceex` - Homes for You (default) `featured` - Verified Source `priced` - Price (high to low) `pricea` - Price (low to high) `paymentd` - Payment (high to low) `paymenta` - Payment (low to high) `days` - Newest `beds` - Bedrooms `baths` - Bathrooms `size` - Square Feet `lot` - Lot Size `priorityscore` - Recommended `featured` (Verified Source) and `priorityscore` (Recommended) are only available when `status_type` is `rent`. When `status_type` is `rent`, use `paymenta` or `paymentd` instead of `pricea` or `priced`.",
       "group": "sorting"
     },
     "page": {
       "type": "number",
+      "default": "1",
       "description": "Value is used to get results on a specific page. (e.g., `1` (default) is the first page of results, `2` is the 2nd page of results, `3` is the 3rd page of results, etc.).",
       "group": "pagination"
     }
@@ -179,15 +191,20 @@
     },
     "no_cache": {
       "type": "checkbox",
+      "default": "false",
       "description": "Parameter will force SerpApi to fetch the Zillow results even if a cached version is already present. A cache is served only if the query and all parameters are exactly the same. Cache expires after 1h. Cached searches are free, and are not counted towards your searches per month. It can be set to `false` (default) to allow results from the cache, or `true` to disallow results from the cache. no\\_cache and async parameters should not be used together.",
       "group": "serpapi_parameters"
     },
     "async": {
+      "type": "checkbox",
+      "default": "false",
       "description": "Parameter defines the way you want to submit your search to SerpApi. It can be set to `false` (default) to open an HTTP connection and keep it open until you got your search results, or `true` to just submit your search to SerpApi and retrieve them later. In this case, you'll need to use our Searches Archive API to retrieve your results. async and no\\_cache parameters should not be used together. async should not be used on accounts with Ludicrous Speed enabled.",
       "group": "serpapi_parameters"
     },
     "zero_trace": {
-      "description": "Enterprise only. Parameter enables ZeroTrace mode. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
+      "type": "checkbox",
+      "default": "false",
+      "description": "Parameter enables ZeroTrace Mode, which is available on Cloud and Enterprise plans. It can be set to `false` (default) or `true`. Enable this mode to skip storing search parameters, search files, and search metadata on our servers. This may make debugging more difficult.",
       "group": "serpapi_parameters"
     },
     "api_key": {
@@ -196,6 +213,7 @@
       "group": "serpapi_parameters"
     },
     "output": {
+      "default": "json",
       "description": "Parameter defines the format of the result. It can be set to `json` to get a structured JSON of the results, or `md` to get a markdown-formatted version optimized for LLMs and AI agents.",
       "options": [
         "json",
