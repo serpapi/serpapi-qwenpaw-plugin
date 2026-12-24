@@ -1,5 +1,7 @@
 # SerpApi for QwenPaw
 
+English | [中文](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master/README_zh.md)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master/LICENSE)
 
 Give [QwenPaw](https://github.com/agentscope-ai/QwenPaw) agents live search results from [SerpApi](https://serpapi.com/). With this plugin, QwenPaw searches Google, Bing, Baidu, Amazon, YouTube, Google Maps, and [200+ other engines](https://serpapi.com/search-engine-apis). It also reads, maps, and crawls web pages.

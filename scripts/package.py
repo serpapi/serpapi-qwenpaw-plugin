@@ -19,6 +19,7 @@ RUNTIME_PATHS = (
     "plugin.json",
     "main.py",
     "README.md",
+    "README_zh.md",
     "LICENSE",
     "src/serpapi_qwenpaw_plugin",
 )

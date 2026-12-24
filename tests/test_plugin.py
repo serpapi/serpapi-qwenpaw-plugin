@@ -39,6 +39,7 @@ def test_package_holds_only_what_the_plugin_reads(tmp_path: Path) -> None:
         "plugin.json",
         "main.py",
         "README.md",
+        "README_zh.md",
         "LICENSE",
         "src",
     }

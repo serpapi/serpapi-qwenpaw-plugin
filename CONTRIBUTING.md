@@ -39,6 +39,10 @@ unzip -q dist/serpapi-qwenpaw-plugin-*.zip -d /tmp/serpapi-plugin
 uv run python -m qwenpaw.plugins.check /tmp/serpapi-plugin/serpapi-qwenpaw-plugin --runtime
 ```
 
+## The two READMEs
+
+`README_zh.md` is the Chinese translation of `README.md`, and both ship in the plugin ZIP. The Plugin Market shows `README_zh.md` to readers using its Chinese site and `README.md` to everyone else. Change both files together. The tests fail when their commands, tool names, links, or sections differ.
+
 ## Code shared with other SerpApi plugins
 
 Keep these files close to their sources, so fixes can move between the plugins:
