@@ -6,21 +6,21 @@ English | [中文](https://github.com/serpapi/serpapi-qwenpaw-plugin/blob/master
 
 Give [QwenPaw](https://github.com/agentscope-ai/QwenPaw) agents live search results from [SerpApi](https://serpapi.com/). With this plugin, QwenPaw searches Google, Bing, Baidu, Amazon, YouTube, Google Maps, and [200+ other engines](https://serpapi.com/search-engine-apis). It also reads, maps, and crawls web pages.
 
-Install it from the Plugin Market. In the QwenPaw Console, open **Plugin Manager**, select the **Plugin Market** tab, search for **SerpApi**, and click **Install**.
+Install it from the Plugin Market. In the QwenPaw Console, open **Settings** → **Extension** → **Plugins**, select the **Plugin Market** tab, search for **SerpApi**, and click **Install**.
 
-Then add your SerpApi API key under **Environments**. [Sign up for free](https://serpapi.com/users/sign_up) to get one.
+Then add your SerpApi API key under **Settings** → **Environments**. [Sign up for free](https://serpapi.com/users/sign_up) to get one.
 
 ## Set up
 
 1. Get your API key. [Create a SerpApi account](https://serpapi.com/users/sign_up) or sign in, then copy the key from [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key).
 
-2. Install the plugin. In the QwenPaw Console, open **Plugin Manager**, select the **Plugin Market** tab, search for **SerpApi**, and click **Install**. You don't need to restart QwenPaw.
+2. Install the plugin. In the QwenPaw Console, open **Settings** → **Extension** → **Plugins**, select the **Plugin Market** tab, search for **SerpApi**, and click **Install**. You don't need to restart QwenPaw.
 
-3. Add your API key. In the Console, open **Environments** and add a variable named `SERPAPI_API_KEY` with your key as its value. Then save.
+3. Add your API key. In **Settings**, open **Environments** and add a variable named `SERPAPI_API_KEY` with your key as its value. Then save.
 
 4. Start a new chat.
 
-QwenPaw also has its own `web_search` tool, which uses a different search provider. To send every web search through SerpApi, switch off `web_search` on the agent's **Tools** page.
+QwenPaw also has its own `web_search` tool, which uses a different search provider. To send every web search through SerpApi, switch off `web_search` on the agent's **Tools** page in **Settings**.
 
 ## Try it
 
@@ -77,7 +77,7 @@ SerpApi's [privacy policy and terms](https://serpapi.com/legal) cover the reques
 
 ## Update or remove
 
-When a new version is out, **Update** appears next to SerpApi on the **Installed Plugins** tab of **Plugin Manager**. Click it to update.
+When a new version is out, **Update** appears next to SerpApi on the **Installed Plugins** tab under **Settings** → **Extension** → **Plugins**. Click it to update.
 
 To remove the plugin, click **Uninstall** next to SerpApi on the same tab, or run:
 
@@ -94,8 +94,8 @@ Your API key stays under **Environments** until you delete it there.
 | `SERPAPI_API_KEY is not set` | Add `SERPAPI_API_KEY` under **Environments**, as in step 3 of the setup. |
 | `SerpApi rejected the API key` | Copy the key again from [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) and replace the saved value under **Environments**. |
 | `SerpApi quota exhausted` | Your plan ran out of searches or hit its hourly limit. Check your [dashboard](https://serpapi.com/dashboard). |
-| The agent searches with `web_search` instead of SerpApi | Switch off `web_search` on the agent's **Tools** page, then start a new chat. |
-| The agent has no SerpApi tools | Check that SerpApi is on the **Installed Plugins** tab of **Plugin Manager**, and that `serpapi_search` and `serpapi_extract` are on in the agent's **Tools** page. Then start a new chat. |
+| The agent searches with `web_search` instead of SerpApi | Switch off `web_search` on the agent's **Tools** page in **Settings**, then start a new chat. |
+| The agent has no SerpApi tools | Check that SerpApi is on the **Installed Plugins** tab under **Settings** → **Extension** → **Plugins**, and that `serpapi_search` and `serpapi_extract` are on in the agent's **Tools** page. Then start a new chat. |
 | `produced no content for 30s` | Your model took too long to start answering, which can happen with a local model. Start QwenPaw with a longer limit, such as `QWENPAW_LLM_STREAM_FIRST_CONTENT_TIMEOUT=120 qwenpaw app`. |
 | The install shows a compatibility warning | Update QwenPaw. The plugin needs QwenPaw 2.3.0 or later. |
 
@@ -107,7 +107,7 @@ The Plugin Market covers most setups. These cover the rest.
 
 ### From a URL
 
-Each [release](https://github.com/serpapi/serpapi-qwenpaw-plugin/releases) includes the plugin as a ZIP file. In **Plugin Manager**, click **Install Plugin**, then paste this URL under **Install from URL**:
+Each [release](https://github.com/serpapi/serpapi-qwenpaw-plugin/releases) includes the plugin as a ZIP file. Under **Settings** → **Extension** → **Plugins**, click **Install Plugin**, then paste this URL under **Install from URL**:
 
 ```text
 https://github.com/serpapi/serpapi-qwenpaw-plugin/releases/latest/download/serpapi-qwenpaw-plugin.zip

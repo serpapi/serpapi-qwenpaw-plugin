@@ -6,21 +6,21 @@
 
 让 [QwenPaw](https://github.com/agentscope-ai/QwenPaw) 智能体通过 [SerpApi](https://serpapi.com/) 获取实时搜索结果。安装本插件后，QwenPaw 可以搜索 Google、Bing、百度、Amazon、YouTube、Google 地图以及[其他 200 多个搜索引擎](https://serpapi.com/search-engine-apis)，还能读取网页、列出网站链接和爬取网站。
 
-从插件市场安装：在 QwenPaw 控制台打开**插件管理**，切换到**插件市场**标签页，搜索 **SerpApi**，然后点击**安装**。
+从插件市场安装：在 QwenPaw 控制台打开**设置** → **扩展** → **插件**，切换到**插件市场**标签页，搜索 **SerpApi**，然后点击**安装**。
 
-接着在**环境变量**中添加你的 SerpApi API Key。还没有 Key 的话，可以[免费注册](https://serpapi.com/users/sign_up)获取。
+接着在**设置** → **环境变量**中添加你的 SerpApi API Key。还没有 Key 的话，可以[免费注册](https://serpapi.com/users/sign_up)获取。
 
 ## 安装与配置
 
 1. 获取 API Key。[注册 SerpApi 账号](https://serpapi.com/users/sign_up)或登录，然后在 [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) 复制你的 Key。
 
-2. 安装插件。在 QwenPaw 控制台打开**插件管理**，切换到**插件市场**标签页，搜索 **SerpApi**，然后点击**安装**。无需重启 QwenPaw。
+2. 安装插件。在 QwenPaw 控制台打开**设置** → **扩展** → **插件**，切换到**插件市场**标签页，搜索 **SerpApi**，然后点击**安装**。无需重启 QwenPaw。
 
-3. 添加 API Key。在控制台打开**环境变量**，新增一个名为 `SERPAPI_API_KEY` 的变量，将复制的 API 密钥粘贴到变量值一栏，然后保存。
+3. 添加 API Key。在**设置**中打开**环境变量**，新增一个名为 `SERPAPI_API_KEY` 的变量，将复制的 API 密钥粘贴到变量值一栏，然后保存。
 
 4. 新建一个对话。
 
-QwenPaw 自带 `web_search` 工具，它使用的是其他搜索服务。如果希望所有网页搜索都通过 SerpApi 进行，请在智能体的**工具**页面关闭 `web_search`。
+QwenPaw 自带 `web_search` 工具，它使用的是其他搜索服务。如果希望所有网页搜索都通过 SerpApi 进行，请在**设置**中打开智能体的**工具**页面，关闭 `web_search`。
 
 ## 试一试
 
@@ -77,7 +77,7 @@ SerpApi 收到的请求适用其[隐私政策和服务条款](https://serpapi.co
 
 ## 更新或卸载
 
-有新版本时，**插件管理**的**已安装插件**标签页中，SerpApi 旁边会出现**更新**按钮，点击即可更新。
+有新版本时，在**设置** → **扩展** → **插件**的**已安装插件**标签页中，SerpApi 旁边会出现**更新**按钮，点击即可更新。
 
 如需卸载插件，请在同一标签页点击 SerpApi 旁边的**卸载**，或运行：
 
@@ -94,8 +94,8 @@ qwenpaw plugin uninstall serpapi
 | `SERPAPI_API_KEY is not set` | 按照“安装与配置”的第 3 步，在**环境变量**中添加 `SERPAPI_API_KEY`。 |
 | `SerpApi rejected the API key` | 在 [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) 重新复制 Key，并替换**环境变量**中保存的值。 |
 | `SerpApi quota exhausted` | 你的套餐搜索次数已用完，或达到了每小时上限。请查看[控制面板](https://serpapi.com/dashboard)。 |
-| 智能体用 `web_search` 而不是 SerpApi 进行搜索 | 在智能体的**工具**页面关闭 `web_search`，然后新建一个对话。 |
-| 智能体没有 SerpApi 工具 | 确认 SerpApi 出现在**插件管理**的**已安装插件**标签页中，并且智能体的**工具**页面已开启 `serpapi_search` 和 `serpapi_extract`。然后新建一个对话。 |
+| 智能体用 `web_search` 而不是 SerpApi 进行搜索 | 在**设置**中打开智能体的**工具**页面，关闭 `web_search`，然后新建一个对话。 |
+| 智能体没有 SerpApi 工具 | 确认 SerpApi 出现在**设置** → **扩展** → **插件**的**已安装插件**标签页中，并且智能体的**工具**页面已开启 `serpapi_search` 和 `serpapi_extract`。然后新建一个对话。 |
 | `produced no content for 30s` | 模型过了很久才开始回答，使用本地模型时可能出现这种情况。启动 QwenPaw 时设置更长的等待时间，例如 `QWENPAW_LLM_STREAM_FIRST_CONTENT_TIMEOUT=120 qwenpaw app`。 |
 | 安装时出现兼容性警告 | 请升级 QwenPaw。本插件需要 QwenPaw 2.3.0 或更高版本。 |
 
@@ -107,7 +107,7 @@ qwenpaw plugin uninstall serpapi
 
 ### 通过 URL 安装
 
-每个[发布版本](https://github.com/serpapi/serpapi-qwenpaw-plugin/releases)都附带插件的 ZIP 文件。在**插件管理**中点击**安装插件**，然后把下面的 URL 粘贴到**从 URL 安装**中：
+每个[发布版本](https://github.com/serpapi/serpapi-qwenpaw-plugin/releases)都附带插件的 ZIP 文件。在**设置** → **扩展** → **插件**中点击**安装插件**，然后把下面的 URL 粘贴到**从 URL 安装**中：
 
 ```text
 https://github.com/serpapi/serpapi-qwenpaw-plugin/releases/latest/download/serpapi-qwenpaw-plugin.zip
