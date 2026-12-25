@@ -16,7 +16,7 @@
 
 2. 安装插件。在 QwenPaw 控制台打开**插件管理**，切换到**插件市场**标签页，搜索 **SerpApi**，然后点击**安装**。无需重启 QwenPaw。
 
-3. 添加 API Key。在控制台打开**环境变量**，新增一个名为 `SERPAPI_API_KEY` 的变量，把你的 Key 填为它的值，然后保存。
+3. 添加 API Key。在控制台打开**环境变量**，新增一个名为 `SERPAPI_API_KEY` 的变量，将复制的 API 密钥粘贴到变量值一栏，然后保存。
 
 4. 新建一个对话。
 
@@ -85,7 +85,7 @@ SerpApi 收到的请求适用其[隐私政策和服务条款](https://serpapi.co
 qwenpaw plugin uninstall serpapi
 ```
 
-你的 API Key 会一直保留在**环境变量**中，直到你在那里把它删除。
+卸载插件后，API 密钥仍会保留在环境变量中。如需删除，请前往「环境变量」，手动删除 `SERPAPI_API_KEY`。
 
 ## 常见问题
 
