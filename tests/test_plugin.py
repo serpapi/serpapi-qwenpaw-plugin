@@ -131,6 +131,182 @@ def test_missing_key_and_api_errors_reach_the_agent(
     asyncio.run(scenario())
 
 
+def test_search_limit_covers_one_request_and_starts_again_with_the_next(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "2")
+
+    async def scenario() -> None:
+        async with PluginTestHost(tmp_path / "host") as host:
+            await host.load(plugin_dir)
+
+            async def new_message(session: str) -> None:
+                # QwenPaw runs the pre_dispatch hooks once for each message to an agent.
+                started = await host.run_hooks("pre_dispatch", session_id=session)
+                assert started.action == "continue"
+
+            async def search(session: str, query: str = "coffee"):
+                return await host.call_tool(
+                    "serpapi_search", {"params": {"q": query}}, session_id=session
+                )
+
+            await new_message("chat-1")
+            assert not (await search("chat-1")).is_error
+            assert not (await search("chat-1", "tea")).is_error
+            refused = await search("chat-1", "milk")
+            assert refused.is_error
+            assert "Search limit reached" in text_of(refused)
+            assert "SERPAPI_MAX_SEARCHES_PER_REQUEST=2" in text_of(refused)
+            assert len(serpapi_requests) == 2
+
+            # Looking up engines sends nothing to SerpApi, so it is never limited.
+            index = await host.call_tool("serpapi_engines", {}, session_id="chat-1")
+            assert not index.is_error
+
+            # Another chat has its own count.
+            await new_message("chat-2")
+            assert not (await search("chat-2")).is_error
+            assert (await search("chat-1")).is_error
+
+            # The next message in the first chat counts from zero again.
+            await new_message("chat-1")
+            assert not (await search("chat-1")).is_error
+            assert len(serpapi_requests) == 4
+
+            # A saved environment variable applies without reloading the plugin.
+            monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "1")
+            assert (await search("chat-1")).is_error
+            monkeypatch.delenv("SERPAPI_MAX_SEARCHES_PER_REQUEST")
+            for _ in range(3):
+                assert not (await search("chat-1")).is_error
+            assert len(serpapi_requests) == 7
+
+    asyncio.run(scenario())
+
+
+def test_search_limit_caps_a_crawl_and_tells_the_agent(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "5")
+    serpapi_requests.responder = lambda url, kwargs: httpx.Response(
+        200, json={"pages": [{"url": "https://example.com"}]}
+    )
+
+    async def scenario() -> None:
+        async with PluginTestHost(tmp_path / "host") as host:
+            await host.load(plugin_dir)
+            await host.run_hooks("pre_dispatch", session_id="chat")
+            await host.call_tool(
+                "serpapi_search", {"params": {"q": "coffee"}}, session_id="chat"
+            )
+
+            crawl = await host.call_tool(
+                "serpapi_extract",
+                {"params": {"url": "https://example.com", "mode": "crawl", "output": "json"}},
+                session_id="chat",
+            )
+
+            assert not crawl.is_error, text_of(crawl)
+            assert serpapi_requests[-1]["params"]["max_pages"] == 4
+            result, note = text_of(crawl).rsplit("\n\n", 1)
+            assert json.loads(result) == {"pages": [{"url": "https://example.com"}]}
+            assert note == (
+                "Note: this crawl was limited to 4 pages, because the request had 4 of its "
+                "5 SerpApi searches left (SERPAPI_MAX_SEARCHES_PER_REQUEST=5)."
+            )
+
+            refused = await host.call_tool(
+                "serpapi_extract", {"params": {"url": "https://example.com"}}, session_id="chat"
+            )
+            assert "Search limit reached" in text_of(refused)
+            assert len(serpapi_requests) == 2
+
+    asyncio.run(scenario())
+
+
+def test_search_limit_counts_each_agent_separately(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "1")
+
+    async def scenario() -> None:
+        async with PluginTestHost(tmp_path / "host") as host:
+            await host.load(plugin_dir)
+
+            async def search(agent: str):
+                return await host.call_tool(
+                    "serpapi_search",
+                    {"params": {"q": "coffee"}},
+                    workspace_id=agent,
+                    session_id="chat",
+                )
+
+            await host.run_hooks("pre_dispatch", workspace_id="agent-a", session_id="chat")
+            assert not (await search("agent-a")).is_error
+
+            # Another agent starting a request, even under the same session id,
+            # must not hand the first agent a new allowance.
+            await host.run_hooks("pre_dispatch", workspace_id="agent-b", session_id="chat")
+            assert (await search("agent-a")).is_error
+            assert not (await search("agent-b")).is_error
+            assert len(serpapi_requests) == 2
+
+    asyncio.run(scenario())
+
+
+def test_a_capped_crawl_that_fails_returns_only_the_error(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "3")
+    serpapi_requests.responder = lambda url, kwargs: httpx.Response(500)
+
+    async def scenario() -> None:
+        async with PluginTestHost(tmp_path / "host") as host:
+            await host.load(plugin_dir)
+            await host.run_hooks("pre_dispatch", session_id="chat")
+
+            crawl = await host.call_tool(
+                "serpapi_extract",
+                {"params": {"url": "https://example.com", "mode": "crawl"}},
+                session_id="chat",
+            )
+
+            assert serpapi_requests[-1]["params"]["max_pages"] == 3
+            assert crawl.is_error
+            assert text_of(crawl) == "Error: SerpApi upstream error (HTTP 500); try again shortly"
+
+    asyncio.run(scenario())
+
+
+def test_a_mistyped_search_limit_stops_searches_and_says_why(
+    tmp_path, plugin_dir, monkeypatch, serpapi_requests
+) -> None:
+    monkeypatch.setenv("SERPAPI_API_KEY", "env-key")
+    monkeypatch.setenv("SERPAPI_MAX_SEARCHES_PER_REQUEST", "five")
+
+    async def scenario() -> None:
+        async with PluginTestHost(tmp_path / "host") as host:
+            await host.load(plugin_dir)
+            await host.run_hooks("pre_dispatch")
+
+            for tool, params in (
+                ("serpapi_search", {"q": "coffee"}),
+                ("serpapi_extract", {"url": "https://example.com"}),
+            ):
+                result = await host.call_tool(tool, {"params": params})
+                assert result.is_error
+                assert text_of(result).startswith(
+                    "Error: SERPAPI_MAX_SEARCHES_PER_REQUEST must be a whole number of 1 or more."
+                )
+            assert not serpapi_requests
+
+    asyncio.run(scenario())
+
+
 def test_plugin_can_be_reinstalled_and_updated(
     tmp_path, monkeypatch, serpapi_requests
 ) -> None:

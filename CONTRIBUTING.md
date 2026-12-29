@@ -55,7 +55,7 @@ Keep these files close to their sources, so fixes can move between the plugins:
 | `build-engines.py` | `src/engine_catalog.py` and `build-engines.py` in serpapi-mcp, as of commit `70ead08` (2026-12-23). `src/serpapi_qwenpaw_plugin/engine_catalog.py` keeps only the catalog's location. |
 | `src/serpapi_qwenpaw_plugin/tools.py` and `schemas.py` | The `search` and `extract` tools and the engine resources in serpapi-mcp. MCP clients read resources only when asked, but `serpapi_engines` is a tool the model can call, so the descriptions tell it to skip the lookup for a web search. |
 
-QwenPaw-specific code lives in `plugin.py`, `main.py`, and `plugin.json`.
+QwenPaw-specific code lives in `plugin.py`, `main.py`, and `plugin.json`. `limits.py` is this plugin's own too: it holds the optional per-request search limit (`SERPAPI_MAX_SEARCHES_PER_REQUEST`), and `plugin.py` restarts its count from a QwenPaw request hook.
 
 ## Engine catalog
 
