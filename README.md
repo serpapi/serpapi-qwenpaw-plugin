@@ -66,6 +66,18 @@ Before you crawl a site:
 
 The [Extract API documentation](https://serpapi.com/extract-api) has the details.
 
+## Limit searches
+
+By default, an agent runs as many searches as it needs to answer you. To set a limit, open **Environments** in **Settings** and add a variable named `SERPAPI_MAX_SEARCHES_PER_REQUEST` with a whole number of 1 or more as its value, such as `5`.
+
+- The limit covers one request: everything an agent does to answer one message. The next request starts a new count, so it isn't a daily or monthly limit.
+- An agent that hands work to another agent starts a separate request for it, with its own count.
+- Every search and page read sent to SerpApi counts as one, including the ones SerpApi answers from its cache.
+- A crawl counts as the pages it may extract. The plugin lowers a crawl to the searches the request has left.
+- Engine lookups don't count.
+
+When a request reaches the limit, the plugin sends nothing more to SerpApi and tells the agent to answer with the results it has. Delete the variable to search without a limit.
+
 ## Your data
 
 - The plugin sends your search queries, their options (such as location, dates, and filters), and the URLs you ask QwenPaw to read to `https://serpapi.com/search`, together with your API key. It contacts no other service.
@@ -94,6 +106,7 @@ Your API key stays under **Environments** until you delete it there.
 | `SERPAPI_API_KEY is not set` | Add `SERPAPI_API_KEY` under **Environments**, as in step 3 of the setup. |
 | `SerpApi rejected the API key` | Copy the key again from [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) and replace the saved value under **Environments**. |
 | `SerpApi quota exhausted` | Your plan ran out of searches or hit its hourly limit. Check your [dashboard](https://serpapi.com/dashboard). |
+| `Search limit reached` | The request used every search that `SERPAPI_MAX_SEARCHES_PER_REQUEST` allows. Send another message to continue, or raise the number under **Environments**. |
 | The agent searches with `web_search` instead of SerpApi | Switch off `web_search` on the agent's **Tools** page in **Settings**, then start a new chat. |
 | The agent has no SerpApi tools | Check that SerpApi is on the **Installed Plugins** tab under **Settings** → **Extension** → **Plugins**, and that `serpapi_search` and `serpapi_extract` are on in the agent's **Tools** page. Then start a new chat. |
 | `produced no content for 30s` | Your model took too long to start answering, which can happen with a local model. Start QwenPaw with a longer limit, such as `QWENPAW_LLM_STREAM_FIRST_CONTENT_TIMEOUT=120 qwenpaw app`. |

@@ -14,7 +14,8 @@ from pathlib import Path
 from typing import Any
 
 from . import engine_catalog
-from .client import SerpApiError, call_serpapi
+from .client import MISSING_API_KEY, SerpApiError, call_serpapi
+from .limits import SearchLimit
 from .search_input import search_input_error
 
 logger = logging.getLogger(__name__)
@@ -42,8 +43,13 @@ def search(
     mode: str = "complete",
     *,
     api_key: str,
+    limit: SearchLimit | None = None,
 ) -> TextResult:
-    """Search any SerpApi engine with any of its parameters."""
+    """Search any SerpApi engine with any of its parameters.
+
+    `limit` counts the request once it is certain to be sent, so a call the
+    checks below turn away does not use up the user's search limit.
+    """
     if mode not in ("complete", "compact"):
         return TextResult("Error: Invalid mode. Must be 'complete' or 'compact'", is_error=True)
 
@@ -60,6 +66,13 @@ def search(
     error = search_input_error(params)
     if error:
         return TextResult(error, is_error=True)
+
+    if limit is not None:
+        if not api_key:
+            return TextResult(f"Error: {MISSING_API_KEY}", is_error=True)
+        refusal = limit.admit(params)
+        if refusal:
+            return TextResult(refusal, is_error=True)
 
     try:
         response = call_serpapi(params["engine"], {**params, "output": output}, api_key=api_key)
@@ -83,12 +96,13 @@ def extract(
     mode: str = "complete",
     *,
     api_key: str,
+    limit: SearchLimit | None = None,
 ) -> TextResult:
     """Extract a page, map a site's URLs, or crawl a site with the Extract API."""
     params = {**(params or {}), "engine": "extract"}
     if mode == "compact":
         params.setdefault("output", "md")
-    result = search(params, mode, api_key=api_key)
+    result = search(params, mode, api_key=api_key, limit=limit)
     if (
         mode == "compact"
         and params.get("mode", "scrape") == "scrape"

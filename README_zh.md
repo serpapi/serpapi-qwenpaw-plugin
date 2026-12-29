@@ -66,6 +66,18 @@ QwenPaw 可以通过三种方式读取网络内容：
 
 详情请见 [Extract API 文档](https://serpapi.com/extract-api)。
 
+## 限制搜索次数
+
+默认情况下，智能体会根据需要搜索任意多次来回答你。如需设置上限，请在**设置**中打开**环境变量**，新增一个名为 `SERPAPI_MAX_SEARCHES_PER_REQUEST` 的变量，并将变量值设为一个不小于 1 的整数，例如 `5`。
+
+- 上限按单次请求计算，即智能体为回答一条消息所做的全部操作。下一次请求会重新开始计数，因此它不是每日或每月的上限。
+- 如果智能体把任务交给另一个智能体，后者的工作算作一次单独的请求，单独计数。
+- 每一次发送到 SerpApi 的搜索和网页读取都计为一次，包括 SerpApi 从缓存返回的结果。
+- 爬取按最多可提取的页面数计算。插件会把爬取的页面数降到本次请求剩余的搜索次数以内。
+- 引擎查询不计入次数。
+
+当一次请求达到上限时，插件不会再向 SerpApi 发送任何请求，并会让智能体根据已有的结果作答。删除该变量即可取消限制。
+
 ## 你的数据
 
 - 插件会把你的搜索关键词、搜索选项（如地点、日期和筛选条件）以及你让 QwenPaw 读取的 URL，连同你的 API Key 一起发送到 `https://serpapi.com/search`。除此之外，它不会连接任何其他服务。
@@ -94,6 +106,7 @@ qwenpaw plugin uninstall serpapi
 | `SERPAPI_API_KEY is not set` | 按照“安装与配置”的第 3 步，在**环境变量**中添加 `SERPAPI_API_KEY`。 |
 | `SerpApi rejected the API key` | 在 [serpapi.com/manage-api-key](https://serpapi.com/manage-api-key) 重新复制 Key，并替换**环境变量**中保存的值。 |
 | `SerpApi quota exhausted` | 你的套餐搜索次数已用完，或达到了每小时上限。请查看[控制面板](https://serpapi.com/dashboard)。 |
+| `Search limit reached` | 本次请求已用完 `SERPAPI_MAX_SEARCHES_PER_REQUEST` 允许的搜索次数。再发送一条消息即可继续，或在**环境变量**中调高该数值。 |
 | 智能体用 `web_search` 而不是 SerpApi 进行搜索 | 在**设置**中打开智能体的**工具**页面，关闭 `web_search`，然后新建一个对话。 |
 | 智能体没有 SerpApi 工具 | 确认 SerpApi 出现在**设置** → **扩展** → **插件**的**已安装插件**标签页中，并且智能体的**工具**页面已开启 `serpapi_search` 和 `serpapi_extract`。然后新建一个对话。 |
 | `produced no content for 30s` | 模型过了很久才开始回答，使用本地模型时可能出现这种情况。启动 QwenPaw 时设置更长的等待时间，例如 `QWENPAW_LLM_STREAM_FIRST_CONTENT_TIMEOUT=120 qwenpaw app`。 |

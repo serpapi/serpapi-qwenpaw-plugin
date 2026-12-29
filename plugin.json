@@ -20,7 +20,7 @@
   },
   "sdk": {
     "version": "1.0.0",
-    "capabilities": ["tools"]
+    "capabilities": ["tools", "hooks"]
   },
   "meta": {
     "homepage": "https://serpapi.com",

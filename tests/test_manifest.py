@@ -26,3 +26,11 @@ def test_qwenpaw_version_range_is_accepted_by_the_plugin_market() -> None:
 
     assert maximum[0] in (1, 2)
     assert minimum < maximum
+
+
+def test_the_plugin_declares_what_it_registers() -> None:
+    # The plugin registers its tools, and a hook that restarts the per-request
+    # search count (SERPAPI_MAX_SEARCHES_PER_REQUEST).
+    manifest = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+
+    assert manifest["sdk"]["capabilities"] == ["tools", "hooks"]
